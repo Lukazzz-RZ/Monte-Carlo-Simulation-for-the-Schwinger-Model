@@ -69,6 +69,8 @@ Use the [Python analysis pipeline](analysis/README.md) to estimate sign-reweight
 
 The [Windows CI workflow](.github/workflows/windows-build.yml) checks that the project builds with MSVC and that a **shortened simulation** runs on a disposable copy of the source, produces finite measurements and writes files with the expected structure. See [`scripts/smoke-test.ps1`](scripts/smoke-test.ps1).
 
+The CTest target `local_physics_reference` additionally checks known modified Bessel values, exact dimer/monomer initial states, numerical derivatives of the local plaquette weight with respect to β and θ, and the symmetry under simultaneous sign reversal of θ and plaquette occupation. Run `ctest --test-dir build -C Release --output-on-failure` after compiling.
+
 This is an **engineering smoke test**, not a proof of ergodicity or of the physical correctness of the numerical results. The production executable currently seeds its pseudorandom generator from the clock and does not offer a user-selectable fixed seed.
 
 ## Project structure

@@ -15,6 +15,9 @@ jobs:
       - name: Build
         run: cmake --build build --config Release
 
+      - name: Local physics reference checks
+        run: ctest --test-dir build -C Release --output-on-failure
+
       - name: Bounded Monte Carlo smoke test
         shell: pwsh
         run: ./scripts/smoke-test.ps1
