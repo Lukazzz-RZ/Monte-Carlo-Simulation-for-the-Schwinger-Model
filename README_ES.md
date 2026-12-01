@@ -69,7 +69,7 @@ El [flujo automático](.github/workflows/windows-build.yml) compila en Linux y W
 
 CTest comprueba valores conocidos de Bessel, estados de dímeros y monómeros, derivadas de los pesos de plaqueta y simetría de reflexión. La prueba corta ejecuta también el análisis estadístico sobre archivos generados. No verifica el equilibrio ni el balance detallado.
 
-La adaptación sustituye las fuentes aleatorias originales por PCG32 y registra la semilla. Cambia la secuencia aleatoria, por lo que no reproduce bit a bit los resultados históricos; tampoco garantiza identidad entre plataformas. Es una prueba técnica, no una demostración de ergodicidad ni de corrección física.
+La versión portable sustituye las fuentes aleatorias originales por PCG32 y registra la semilla. Cambia la secuencia aleatoria, por lo que no reproduce bit a bit los resultados históricos; tampoco garantiza identidad entre plataformas. Es una prueba técnica, no una demostración de ergodicidad ni de corrección física.
 
 ## Estructura
 
@@ -90,11 +90,7 @@ Este repositorio acompaña **_Worm Algorithms for the Schwinger Model_**, Trabaj
 
 Si utilizas este trabajo, cita la memoria e identifica el commit de software utilizado. Los metadatos de citación están en [CITATION.cff](CITATION.cff).
 
-## Mejoras pendientes de reproducibilidad
+## Validación científica y versión histórica
 
-- Configuración de parámetros físicos y duración de producción en ejecución.
-- Verificación en macOS y validación independiente del nuevo generador.
-- Comparación en equilibrio con referencias independientes y reproducción de incertidumbres originales.
-
-Estas mejoras todavía no están implementadas.
+La implementación anterior se conserva en [archive/pre-portability](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability). La versión actual supera las pruebas analíticas locales y técnicas, pero aún no se ha completado una comparación estadística en equilibrio frente a referencias independientes y la versión archivada. Los parámetros físicos y la duración de producción se configuran en el código; macOS no se ha verificado.
 

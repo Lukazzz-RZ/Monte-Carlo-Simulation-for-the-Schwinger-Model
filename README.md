@@ -4,6 +4,8 @@
 
 **C implementation of Monte Carlo algorithms for the (1+1)-dimensional Schwinger model in its dual monomer–dimer–loop formulation.** Developed for a Bachelor's thesis in Physics at the University of Zaragoza (2025–2026), this project explores gauge-field and fermionic observables as functions of the mass, gauge coupling and topological angle.
 
+[![Build and repeatability checks](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/windows-build.yml) [![Statistical analysis checks](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/analysis.yml/badge.svg)](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/analysis.yml)
+
 ## Representative result
 
 ![Heatmap of the topological response versus topological angle and fermion mass](docs/figures/topological_response_heatmap.svg)
@@ -30,7 +32,7 @@ python -m pip install -r analysis/requirements.txt
 python scripts/smoke-test.py build/SchwingerWorm
 ```
 
-On Windows use `build/Release/SchwingerWorm.exe` for the smoke test. This branch proposes Linux/Windows portability; CI verifies the build and short run.
+On Windows use `build/Release/SchwingerWorm.exe` for the smoke test. Linux and Windows are supported and verified by CI.
 
 For a short demonstration, run the executable with `--quick --seed 12345` in a fresh working directory. Running without flags retains the original full scan. Use a fresh directory for each run to avoid overwriting output files.
 
@@ -71,7 +73,7 @@ The [CI workflow](.github/workflows/windows-build.yml) builds on Linux and Windo
 
 CTest additionally checks modified Bessel values, exact dimer and monomer states, plaquette-weight derivatives and reflection symmetry. The smoke test also runs the analysis pipeline on generated files. These checks do not establish equilibrium accuracy or detailed balance.
 
-The proposed port replaces the original mixed random-number sources with PCG32 and records the seed in the output header. This changes random streams; historical results are not bitwise reproducible with the new generator. Cross-platform floating-point identity is not promised. The test is not a proof of ergodicity or quantitative physical correctness.
+The portable implementation replaces the original mixed random-number sources with PCG32 and records the seed in the output header. This changes random streams; historical results are not bitwise reproducible with the new generator. Cross-platform floating-point identity is not promised. The test is not a proof of ergodicity or quantitative physical correctness.
 
 ## Project structure
 
@@ -80,6 +82,8 @@ include/       Lattice declarations and parameters
 src/           C source code: updates, measurements, initialisation, output
 docs/data/     Rounded data for the README figure
 docs/figures/  Scientific overview figures
+analysis/      Statistical analysis and figure reproduction
+tests/         Local physics and statistical tests
 scripts/       Isolated repeatability test
 CMakeLists.txt Portable C11 build
 ```
@@ -92,11 +96,7 @@ This repository accompanies **_Worm Algorithms for the Schwinger Model_**, a Bac
 
 If you use this work, please cite the thesis and identify the software commit used. See [CITATION.cff](CITATION.cff) for citation metadata.
 
-## Reproducibility roadmap
+## Scientific validation and historical version
 
-- Runtime control of physical parameters and production run lengths.
-- macOS build verification and independent validation of the new random stream.
-- Full equilibrium benchmarks against independent references and reproduction of the original thesis uncertainties.
-
-These are planned improvements, not features of the current source snapshot.
+The pre-portability implementation is preserved at [archive/pre-portability](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability), so the thesis-era random-number implementation remains accessible. The current version has passed local analytical reference and engineering tests, but a long-run comparison of equilibrium estimates against independent references and the archived implementation has not been completed. Physical parameters and production lengths remain compile-time/source settings; macOS has not been verified.
 
