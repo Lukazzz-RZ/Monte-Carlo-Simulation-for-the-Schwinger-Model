@@ -16,21 +16,23 @@
 - **Monte Carlo updates:** local plaquette moves and open/closed worm algorithms.
 - **Measurements:** plaquette, dimer and monomer densities, topological-response estimator, and a chiral-condensate estimator.
 - **Sign reweighting:** configuration signs and sign-weighted observables saved for subsequent statistical analysis.
-- **Build verification:** CMake build plus an automated Windows smoke test in GitHub Actions.
+- **Build verification:** CMake build and fixed-seed repeatability checks in GitHub Actions.
 
 ## Build and run
 
-**Supported environment:** Windows, Visual Studio 2022 with *Desktop development with C++* (MSVC and Windows SDK), and CMake ≥ 3.20. The current source code uses Windows-specific functions such as `rand_s`, `_mkdir` and `Sleep`; Linux and macOS are not supported.
+Build with CMake ≥ 3.20 and a C11 compiler (GCC/Clang on Linux, MSVC on Windows).
 
-Open a Visual Studio developer terminal at the repository root:
-
-```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
-.\build\Release\SchwingerWorm.exe
+python scripts/smoke-test.py build/SchwingerWorm
 ```
 
-**Note:** the current executable immediately runs the parameter sweep configured in `src/Main.c`; it does **not** display an interactive menu. The default workload is substantial.
+On Windows use `build/Release/SchwingerWorm.exe` for the smoke test. This branch proposes Linux/Windows portability; CI verifies the build and short run.
+
+For a short demonstration, run the executable with `--quick --seed 12345` in a fresh working directory. Running without flags retains the original full scan. Use a fresh directory for each run to avoid overwriting output files.
+
+**Note:** without flags the executable runs the parameter sweep configured in `src/Main.c`; it does **not** display an interactive menu. The default workload is substantial.
 
 ### Current default parameters
 
@@ -59,9 +61,9 @@ These are **raw measurements**, not final statistical estimates. In particular, 
 
 ## Validation and reproducibility
 
-The [Windows CI workflow](.github/workflows/windows-build.yml) checks that the project builds with MSVC and that a **shortened simulation** runs on a disposable copy of the source, produces finite measurements and writes files with the expected structure. See [`scripts/smoke-test.ps1`](scripts/smoke-test.ps1).
+The [CI workflow](.github/workflows/windows-build.yml) builds on Linux and Windows and executes [a portable smoke test](scripts/smoke-test.py) that checks 256 finite measurements, expected column count and identical rows in two fixed-seed runs of the same executable.
 
-This is an **engineering smoke test**, not a proof of ergodicity or of the physical correctness of the numerical results. The production executable currently seeds its pseudorandom generator from the clock and does not offer a user-selectable fixed seed.
+The proposed port replaces the original mixed random-number sources with PCG32 and records the seed in the output header. This changes random streams; historical results are not bitwise reproducible with the new generator. Cross-platform floating-point identity is not promised. The test is not a proof of ergodicity or quantitative physical correctness.
 
 ## Project structure
 
@@ -70,8 +72,8 @@ include/       Lattice declarations and parameters
 src/           C source code: updates, measurements, initialisation, output
 docs/data/     Rounded data for the README figure
 docs/figures/  Scientific overview figures
-scripts/       Isolated smoke test
-CMakeLists.txt Windows/MSVC build
+scripts/       Isolated repeatability test
+CMakeLists.txt Portable C11 build
 ```
 
 ## Academic context
@@ -84,8 +86,8 @@ If you use this work, please cite the thesis and identify the software commit us
 
 ## Reproducibility roadmap
 
-- Portable random-number, directory and timing utilities for Linux/macOS builds.
-- Runtime parameters, fixed seeds and a small demonstration configuration.
+- Runtime control of physical parameters and production run lengths.
+- macOS build verification and independent validation of the new random stream.
 - Automated statistical checks against reference results and a figure-generation pipeline.
 
 These are planned improvements, not features of the current source snapshot.

@@ -16,21 +16,21 @@
 - **Actualizaciones Monte Carlo:** movimientos locales de plaqueta y algoritmos de gusano abierto y cerrado.
 - **Observables:** plaqueta, densidades de dímeros y monómeros, estimador de respuesta topológica y condensado quiral.
 - **Reponderación del signo:** almacenamiento del signo y de los observables multiplicados por él para el posterior análisis.
-- **Comprobaciones automáticas:** compilación mediante CMake y prueba reducida en Windows con GitHub Actions.
+- **Comprobaciones automáticas:** compilación mediante CMake y comprobaciones de repetibilidad en GitHub Actions.
 
 ## Compilación y ejecución
 
-**Entorno compatible:** Windows, Visual Studio 2022 con *Desarrollo para el escritorio con C++* (MSVC y SDK de Windows), y CMake ≥ 3.20. El código usa funciones específicas de Windows como `rand_s`, `_mkdir` y `Sleep`; esta versión no ofrece compatibilidad con Linux o macOS.
+Compilación con CMake ≥ 3.20 y un compilador C11 (GCC/Clang en Linux o MSVC en Windows).
 
-En una terminal de desarrollador de Visual Studio situada en la raíz:
-
-```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
-.\build\Release\SchwingerWorm.exe
+python scripts/smoke-test.py build/SchwingerWorm
 ```
 
-**Importante:** el ejecutable comienza directamente el barrido de parámetros configurado en `src/Main.c`; **no** muestra un menú interactivo. Los parámetros originales requieren un tiempo de cálculo considerable.
+En Windows usa `build/Release/SchwingerWorm.exe` para la prueba. Para una demostración corta, ejecuta el programa con `--quick --seed 12345` en un directorio nuevo. Sin opciones se conserva el barrido original. Utiliza directorios separados para evitar sobrescribir resultados.
+
+**Importante:** sin opciones el ejecutable comienza el barrido de parámetros configurado en `src/Main.c`; **no** muestra un menú interactivo. Los parámetros originales requieren un tiempo de cálculo considerable.
 
 ### Parámetros predeterminados
 
@@ -59,9 +59,9 @@ Son **medidas brutas**, no estimaciones estadísticas finales. En particular, lo
 
 ## Validación y reproducibilidad
 
-El [flujo automático de Windows](.github/workflows/windows-build.yml) comprueba la compilación con MSVC y la ejecución de una **simulación acortada** sobre una copia temporal del código. Verifica que se obtienen medidas finitas y archivos con la estructura esperada; véase [`scripts/smoke-test.ps1`](scripts/smoke-test.ps1).
+El [flujo automático](.github/workflows/windows-build.yml) compila en Linux y Windows y ejecuta [una prueba de repetibilidad](scripts/smoke-test.py): verifica 256 medidas finitas, el número de columnas y la coincidencia entre dos ejecuciones con semilla fija del mismo ejecutable.
 
-Es una **prueba técnica**, no una demostración de ergodicidad ni de corrección física de los resultados. El generador se inicializa actualmente con la hora del sistema y no ofrece una opción de semilla fija.
+La adaptación sustituye las fuentes aleatorias originales por PCG32 y registra la semilla. Cambia la secuencia aleatoria, por lo que no reproduce bit a bit los resultados históricos; tampoco garantiza identidad entre plataformas. Es una prueba técnica, no una demostración de ergodicidad ni de corrección física.
 
 ## Estructura
 
@@ -71,7 +71,7 @@ src/           Código C: actualizaciones, medidas, inicialización y salida
 docs/data/     Datos redondeados de la figura del README
 docs/figures/  Figuras ilustrativas
 scripts/       Prueba corta aislada
-CMakeLists.txt Compilación Windows/MSVC
+CMakeLists.txt Compilación C11 portable
 ```
 
 ## Contexto académico
@@ -84,8 +84,8 @@ Si utilizas este trabajo, cita la memoria e identifica el commit de software uti
 
 ## Mejoras pendientes de reproducibilidad
 
-- Portabilidad a Linux y macOS.
-- Parámetros configurables en ejecución, semilla fija y ejemplo reducido.
+- Configuración de parámetros físicos y duración de producción en ejecución.
+- Verificación en macOS y validación independiente del nuevo generador.
 - Comprobaciones estadísticas automatizadas y scripts de reproducción de figuras.
 
 Estas mejoras todavía no están implementadas.

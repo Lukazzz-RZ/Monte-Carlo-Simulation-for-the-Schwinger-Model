@@ -1,6 +1,8 @@
 #include "Lattice.h"
 
 #include <errno.h>
+#include <string.h>
+#include <inttypes.h>
 
 #ifndef _WIN32
 #include <sys/stat.h>
@@ -16,11 +18,12 @@ double sign = 1.0;
 
 ///////     PARAMETROS DE SIMULACION     ///////////////////
 
-static const long N_THERMALIZATION = 100000L;
-static const long N_MEASUREMENTS = 50176L;
-static const int STEPS_BETWEEN_MEASUREMENTS = 10;
+static long N_THERMALIZATION = 100000L;
+static long N_MEASUREMENTS = 50176L;
+static int STEPS_BETWEEN_MEASUREMENTS = 10;
 static const int JACKKNIFE_BLOCK_SIZE = 256;
-static const long PROGRESS_EVERY = 4096L;
+static uint64_t run_seed;
+static long PROGRESS_EVERY = 4096L;
 
 static const double THETA_OVER_PI_VALUES[] = {
     0.00,
@@ -211,6 +214,7 @@ static void write_series_header(
 )
 {
     fprintf(file, "# Simulacion Monte Carlo del modelo de Schwinger\n");
+    fprintf(file, "# seed = %" PRIu64 "\n", run_seed);
     fprintf(file, "# Nt = %d\n", Nt);
     fprintf(file, "# Nx = %d\n", Nx);
     fprintf(file, "# CONTORNO_X = %d\n", CONTORNO_X);
@@ -456,9 +460,38 @@ static bool run_parameter_point(
  *
  * @return EXIT_SUCCESS si todas las series terminan correctamente.
  */
-int main(void)
+int main(int argc, char **argv)
 {
-    srand((unsigned int)time(NULL));
+    bool quick = false, explicit_seed = false;
+    run_seed = (uint64_t)time(NULL);
+    for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--quick") == 0) {
+            quick = true;
+        } else if (strcmp(argv[i], "--seed") == 0 && i + 1 < argc) {
+            char *end;
+            const char *arg = argv[++i];
+            errno = 0;
+            uintmax_t value = strtoumax(arg, &end, 10);
+            if (arg[0] == '-' || end == arg || *end != '\0' || errno || value > UINT64_MAX) {
+                fprintf(stderr, "Invalid seed\n");
+                return EXIT_FAILURE;
+            }
+            run_seed = (uint64_t)value;
+            explicit_seed = true;
+        } else {
+            fprintf(stderr, "Usage: %s [--quick] [--seed INTEGER]\n", argv[0]);
+            return EXIT_FAILURE;
+        }
+    }
+    if (quick) {
+        N_THERMALIZATION = 4L;
+        N_MEASUREMENTS = 256L;
+        STEPS_BETWEEN_MEASUREMENTS = 1;
+        PROGRESS_EVERY = 256L;
+        if (!explicit_seed) run_seed = 12345;
+    }
+    seed_rng(run_seed);
+    printf("RNG seed: %" PRIu64 "\n", run_seed);
 
     if (!create_results_directory()) {
         return EXIT_FAILURE;
@@ -480,7 +513,7 @@ int main(void)
 
     for (
         size_t theta_index = 0;
-        theta_index < ARRAY_SIZE(THETA_OVER_PI_VALUES);
+        theta_index < (quick ? 1 : ARRAY_SIZE(THETA_OVER_PI_VALUES));
         ++theta_index
     ) {
         for (

@@ -535,8 +535,8 @@ bool selected_plaq_update(int t0, int x0)
  */
 bool plaq_update(void)
 {
-    const int t0 = rand() % Nt;
-    const int x0 = rand() % (Nx - CONTORNO_X);
+    const int t0 = rand_int(Nt);
+    const int x0 = rand_int(Nx - CONTORNO_X);
 
     return selected_plaq_update(t0, x0);
 }
