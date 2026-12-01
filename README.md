@@ -1,6 +1,6 @@
 # Monte Carlo Simulation of the Schwinger Model
 
-[Versión en español](README_ES.md) · [Source code](src/) · [Build and smoke test](.github/workflows/windows-build.yml)
+[Versión en español](README_ES.md) · [Thesis / arXiv](https://arxiv.org/abs/2611.05402) · [Source code](src/) · [Build and smoke test](.github/workflows/windows-build.yml)
 
 **C implementation of Monte Carlo algorithms for the (1+1)-dimensional Schwinger model in its dual monomer–dimer–loop formulation.** Developed for a Bachelor's thesis in Physics at the University of Zaragoza (2025–2026), this project explores gauge-field and fermionic observables as functions of the mass, gauge coupling and topological angle.
 
@@ -78,5 +78,15 @@ CMakeLists.txt Windows/MSVC build
 
 This repository accompanies **_Worm Algorithms for the Schwinger Model_**, a Bachelor's thesis in Physics at the University of Zaragoza (2025–2026). The dual formulation builds on previous lattice-field-theory literature; the purpose of this repository is to share the implementation and numerical study.
 
-A public link to the complete thesis in the university repository or arXiv can be added after deposition.
+**Reference:** Lucas Ramírez Zalduendo, *Worm Algorithms for the Schwinger Model*, Bachelor's thesis, University of Zaragoza (2026), supervised by Alejandro Vaquero Avilés-Casco. [arXiv:2611.05402 (hep-lat)](https://arxiv.org/abs/2611.05402) · [DOI](https://doi.org/10.48550/arXiv.2611.05402).
+
+If you use this work, please cite the thesis and identify the software commit used. See [CITATION.cff](CITATION.cff) for citation metadata.
+
+## Reproducibility roadmap
+
+- Portable random-number, directory and timing utilities for Linux/macOS builds.
+- Runtime parameters, fixed seeds and a small demonstration configuration.
+- Automated statistical checks against reference results and a figure-generation pipeline.
+
+These are planned improvements, not features of the current source snapshot.
 
