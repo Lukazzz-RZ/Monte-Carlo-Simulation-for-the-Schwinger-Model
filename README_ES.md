@@ -25,6 +25,8 @@ Compilación con CMake ≥ 3.20 y un compilador C11 (GCC/Clang en Linux o MSVC e
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+python -m pip install -r analysis/requirements.txt
 python scripts/smoke-test.py build/SchwingerWorm
 ```
 
@@ -57,9 +59,15 @@ Al ejecutarlo desde la raíz se crea `Results/` con los siguientes archivos:
 
 Son **medidas brutas**, no estimaciones estadísticas finales. En particular, los valores `q` y `q²` no constituyen por sí solos la susceptibilidad topológica definida por la curvatura de la energía libre: debe tenerse en cuenta su término de derivada explícita.
 
+## Análisis estadístico
+
+Instala las dependencias de `analysis/requirements.txt` y consulta la [guía de análisis](analysis/README.md) para reponderación del signo, jackknife por bloques, diagnósticos de autocorrelación y figuras históricas.
+
 ## Validación y reproducibilidad
 
 El [flujo automático](.github/workflows/windows-build.yml) compila en Linux y Windows y ejecuta [una prueba de repetibilidad](scripts/smoke-test.py): verifica 256 medidas finitas, el número de columnas y la coincidencia entre dos ejecuciones con semilla fija del mismo ejecutable.
+
+CTest comprueba valores conocidos de Bessel, estados de dímeros y monómeros, derivadas de los pesos de plaqueta y simetría de reflexión. La prueba corta ejecuta también el análisis estadístico sobre archivos generados. No verifica el equilibrio ni el balance detallado.
 
 La adaptación sustituye las fuentes aleatorias originales por PCG32 y registra la semilla. Cambia la secuencia aleatoria, por lo que no reproduce bit a bit los resultados históricos; tampoco garantiza identidad entre plataformas. Es una prueba técnica, no una demostración de ergodicidad ni de corrección física.
 
@@ -86,7 +94,7 @@ Si utilizas este trabajo, cita la memoria e identifica el commit de software uti
 
 - Configuración de parámetros físicos y duración de producción en ejecución.
 - Verificación en macOS y validación independiente del nuevo generador.
-- Comprobaciones estadísticas automatizadas y scripts de reproducción de figuras.
+- Comparación en equilibrio con referencias independientes y reproducción de incertidumbres originales.
 
 Estas mejoras todavía no están implementadas.
 

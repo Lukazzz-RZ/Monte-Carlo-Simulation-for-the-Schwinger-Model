@@ -5,5 +5,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & cmake --build (Join-Path $root "build") --config Release
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& python -m pip install -r (Join-Path $root "analysis/requirements.txt")
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & python (Join-Path $PSScriptRoot "smoke-test.py") (Join-Path $root "build/Release/SchwingerWorm.exe")
 exit $LASTEXITCODE

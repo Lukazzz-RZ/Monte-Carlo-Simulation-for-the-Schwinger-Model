@@ -25,6 +25,8 @@ Build with CMake ≥ 3.20 and a C11 compiler (GCC/Clang on Linux, MSVC on Window
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+python -m pip install -r analysis/requirements.txt
 python scripts/smoke-test.py build/SchwingerWorm
 ```
 
@@ -59,9 +61,15 @@ Running from the repository root creates a `Results/` directory containing:
 
 These are **raw measurements**, not final statistical estimates. In particular, `q` and `q²` alone must not be identified with the full topological susceptibility defined by the free-energy curvature; the corresponding explicit derivative contribution must also be accounted for.
 
+## Statistical analysis
+
+Install `analysis/requirements.txt` with pip and follow [the analysis guide](analysis/README.md) for sign reweighting, blocked jackknife, autocorrelation diagnostics and historical preview figures.
+
 ## Validation and reproducibility
 
 The [CI workflow](.github/workflows/windows-build.yml) builds on Linux and Windows and executes [a portable smoke test](scripts/smoke-test.py) that checks 256 finite measurements, expected column count and identical rows in two fixed-seed runs of the same executable.
+
+CTest additionally checks modified Bessel values, exact dimer and monomer states, plaquette-weight derivatives and reflection symmetry. The smoke test also runs the analysis pipeline on generated files. These checks do not establish equilibrium accuracy or detailed balance.
 
 The proposed port replaces the original mixed random-number sources with PCG32 and records the seed in the output header. This changes random streams; historical results are not bitwise reproducible with the new generator. Cross-platform floating-point identity is not promised. The test is not a proof of ergodicity or quantitative physical correctness.
 
@@ -88,7 +96,7 @@ If you use this work, please cite the thesis and identify the software commit us
 
 - Runtime control of physical parameters and production run lengths.
 - macOS build verification and independent validation of the new random stream.
-- Automated statistical checks against reference results and a figure-generation pipeline.
+- Full equilibrium benchmarks against independent references and reproduction of the original thesis uncertainties.
 
 These are planned improvements, not features of the current source snapshot.
 
