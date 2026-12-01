@@ -1,6 +1,6 @@
 # Simulación Monte Carlo del modelo de Schwinger
 
-[English](README.md) · [Código fuente](src/) · [Compilación y prueba](.github/workflows/windows-build.yml)
+[English](README.md) · [Memoria / arXiv](https://arxiv.org/abs/2611.05402) · [Código fuente](src/) · [Compilación y prueba](.github/workflows/windows-build.yml)
 
 **Implementación en C de algoritmos Monte Carlo para el modelo de Schwinger en (1+1) dimensiones, en su formulación dual de monómeros, dímeros y lazos.** El proyecto se desarrolló como parte de un Trabajo de Fin de Grado en Física de la Universidad de Zaragoza (2025–2026) y estudia observables gauge y fermiónicos en función de la masa, el acoplamiento y el ángulo topológico.
 
@@ -78,5 +78,15 @@ CMakeLists.txt Compilación Windows/MSVC
 
 Este repositorio acompaña **_Worm Algorithms for the Schwinger Model_**, Trabajo de Fin de Grado en Física, Universidad de Zaragoza (2025–2026). La formulación dual procede de trabajos previos de teoría de campos en el retículo; aquí se comparte su implementación y estudio numérico.
 
-Se añadirá el enlace a la memoria completa en Zaguán o arXiv cuando esté disponible públicamente.
+**Referencia:** Lucas Ramírez Zalduendo, *Worm Algorithms for the Schwinger Model*, Trabajo de Fin de Grado, Universidad de Zaragoza (2026), dirigido por Alejandro Vaquero Avilés-Casco. [arXiv:2611.05402 (hep-lat)](https://arxiv.org/abs/2611.05402) · [DOI](https://doi.org/10.48550/arXiv.2611.05402).
+
+Si utilizas este trabajo, cita la memoria e identifica el commit de software utilizado. Los metadatos de citación están en [CITATION.cff](CITATION.cff).
+
+## Mejoras pendientes de reproducibilidad
+
+- Portabilidad a Linux y macOS.
+- Parámetros configurables en ejecución, semilla fija y ejemplo reducido.
+- Comprobaciones estadísticas automatizadas y scripts de reproducción de figuras.
+
+Estas mejoras todavía no están implementadas.
 
