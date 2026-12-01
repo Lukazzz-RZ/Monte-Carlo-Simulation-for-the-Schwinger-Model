@@ -26,8 +26,12 @@
 
 ///////     LATTICE PARAMETERS     ///////////////////
 
+#ifndef Nx
 #define Nx 10
+#endif
+#ifndef Nt
 #define Nt 10
+#endif
 #define CONTORNO_X 0
 #define NORDERS 100
 

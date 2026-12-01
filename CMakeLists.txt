@@ -13,6 +13,17 @@ add_executable(SchwingerWorm
     src/Other.c
 )
 
+set(SCHWINGER_NX 10 CACHE STRING "Spatial lattice extent")
+set(SCHWINGER_NT 10 CACHE STRING "Temporal lattice extent")
+if(NOT SCHWINGER_NX MATCHES "^[1-9][0-9]*$" OR NOT SCHWINGER_NT MATCHES "^[1-9][0-9]*$")
+    message(FATAL_ERROR "Lattice extents must be positive integers")
+endif()
+math(EXPR NX_REMAINDER "${SCHWINGER_NX} % 2")
+math(EXPR NT_REMAINDER "${SCHWINGER_NT} % 2")
+if(SCHWINGER_NX LESS 4 OR SCHWINGER_NT LESS 4 OR NX_REMAINDER OR NT_REMAINDER)
+    message(FATAL_ERROR "Use even lattice extents of at least four")
+endif()
+target_compile_definitions(SchwingerWorm PRIVATE Nx=${SCHWINGER_NX} Nt=${SCHWINGER_NT})
 target_include_directories(SchwingerWorm PRIVATE include)
 set_target_properties(SchwingerWorm PROPERTIES
     C_STANDARD 11

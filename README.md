@@ -52,6 +52,20 @@ The command-line interface provides a short demonstration and a full production 
 
 The simulation settings and scan arrays live in [`src/Main.c`](src/Main.c); lattice dimensions are in [`include/Lattice.h`](include/Lattice.h). To run a shorter study, change those constants and rebuild. Each Monte Carlo step consists of one plaquette sweep, `max(1, V/10)` worm attempts, and another plaquette sweep.
 
+## Independent-chain pilot scans
+
+The optional pilot mode runs one mass/angle point at fixed beta = 10, with 512 thermalization steps and 1,024 measurements separated by two Monte Carlo steps. Production defaults are unchanged.
+
+```bash
+cmake -S . -B build8 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DSCHWINGER_NX=8 -DSCHWINGER_NT=8
+cmake --build build8 --parallel
+python analysis/pilot_scan.py build8/SchwingerWorm --output pilot8
+```
+
+The [pilot workflow](.github/workflows/pilot.yml) compares two lattice sizes, two masses, three angles and independent seeds; raw series, run logs, blocked uncertainties, autocorrelation estimates and effective samples per wall-clock second are retained as artifacts. The mean sign squared is reported as a sign-only cost proxy, not a correlation-adjusted effective sample size. These short chains diagnose the simulation and motivate longer production runs; they do not establish equilibration, physical finite-size scaling or algorithmic superiority.
+
+For a literature baseline, Gattringer, Kloiber and Sazonov derive positive dual weights for the massless model ([arXiv:1502.05479](https://arxiv.org/abs/1502.05479)); Göschl et al. discuss simulation strategies ([arXiv:1708.00649](https://arxiv.org/abs/1708.00649)). A quantitative reproduction requires matched action, boundary conditions, lattice size, parameters, observable normalization and sufficiently long chains. The pilot does not claim that agreement. Historical preview figures are separately reproducible with `python analysis/plot_preview.py --output preview` from rounded thesis values, not from complete original chains.
+
 ## Simulation output
 
 Running from the repository root creates a `Results/` directory containing:

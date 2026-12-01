@@ -462,11 +462,27 @@ static bool run_parameter_point(
  */
 int main(int argc, char **argv)
 {
-    bool quick = false, explicit_seed = false;
+    bool quick = false, pilot = false, explicit_seed = false;
+    double pilot_theta = 0.0, pilot_mass = 1.0;
     run_seed = (uint64_t)time(NULL);
     for (int i = 1; i < argc; ++i) {
         if (strcmp(argv[i], "--quick") == 0) {
             quick = true;
+        } else if (strcmp(argv[i], "--pilot") == 0 && i + 2 < argc) {
+            char *end;
+            const char *mass_arg = argv[++i];
+            pilot_mass = strtod(mass_arg, &end);
+            if (end == mass_arg || *end || !isfinite(pilot_mass) || pilot_mass < 0.0) {
+                fprintf(stderr, "Invalid pilot mass\n");
+                return EXIT_FAILURE;
+            }
+            const char *theta_arg = argv[++i];
+            pilot_theta = strtod(theta_arg, &end);
+            if (end == theta_arg || *end || !isfinite(pilot_theta) || fabs(pilot_theta) > 2.0) {
+                fprintf(stderr, "Invalid pilot angle\n");
+                return EXIT_FAILURE;
+            }
+            pilot = true;
         } else if (strcmp(argv[i], "--seed") == 0 && i + 1 < argc) {
             char *end;
             const char *arg = argv[++i];
@@ -479,9 +495,20 @@ int main(int argc, char **argv)
             run_seed = (uint64_t)value;
             explicit_seed = true;
         } else {
-            fprintf(stderr, "Usage: %s [--quick] [--seed INTEGER]\n", argv[0]);
+            fprintf(stderr, "Usage: %s [--quick | --pilot MASS_OVER_G THETA_OVER_PI] [--seed INTEGER]\n", argv[0]);
             return EXIT_FAILURE;
         }
+    }
+    if (quick && pilot) {
+        fprintf(stderr, "Choose quick or pilot mode, not both\n");
+        return EXIT_FAILURE;
+    }
+    if (pilot) {
+        N_THERMALIZATION = 512L;
+        N_MEASUREMENTS = 1024L;
+        STEPS_BETWEEN_MEASUREMENTS = 2;
+        PROGRESS_EVERY = 1024L;
+        if (!explicit_seed) run_seed = 12345;
     }
     if (quick) {
         N_THERMALIZATION = 4L;
@@ -510,6 +537,10 @@ int main(int argc, char **argv)
 
     WORM_DEBUG = false;
     WORMCORE_DEBUG = false;
+
+    if (pilot) {
+        return run_parameter_point(pilot_mass, pilot_theta) ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
 
     for (
         size_t theta_index = 0;
