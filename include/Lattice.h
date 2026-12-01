@@ -5,6 +5,7 @@
 ///////     LIBRERIAS     ///////////////////
 
 #include <stdbool.h>
+#include <stdint.h>
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -17,6 +18,10 @@
 
 #define popen _popen
 #define pclose _pclose
+#define MAKE_DIR(path) _mkdir(path)
+#else
+#include <sys/stat.h>
+#define MAKE_DIR(path) mkdir(path, 0777)
 #endif
 
 ///////     PARAMETROS DEL RETICULO     ///////////////////
@@ -235,6 +240,7 @@ void plot_obs(const char *spec);
 
 ///////     FUNCIONES AUXILIARES     ///////////////////
 
+void seed_rng(uint64_t seed);
 double rand_double(void);
 int rand_int(int N);
 

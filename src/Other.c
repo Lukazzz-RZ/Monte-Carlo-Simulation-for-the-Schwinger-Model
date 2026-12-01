@@ -2,36 +2,41 @@
 
 ///////     GENERACION ALEATORIA     ///////////////////
 
-/**
- * Se genera un numero real pseudoaleatorio en el intervalo cerrado entre cero
- * y uno.
- *
- * @return Numero real pseudoaleatorio.
- */
+/* PCG-XSH-RR 32 with a fixed odd stream increment. All arithmetic is
+ * explicitly unsigned. The seed can be supplied from the command line.
+ * Reference: https://www.pcg-random.org/ */
+static uint64_t rng_state;
+static uint32_t rng_next(void)
+{
+    const uint64_t old = rng_state;
+    rng_state = old * UINT64_C(6364136223846793005) + UINT64_C(1442695040888963407);
+    const uint32_t x = (uint32_t)(((old >> 18u) ^ old) >> 27u);
+    const uint32_t r = (uint32_t)(old >> 59u);
+    return (x >> r) | (x << ((0u - r) & 31u));
+}
+void seed_rng(uint64_t seed)
+{
+    rng_state = 0;
+    (void)rng_next();
+    rng_state += seed;
+    (void)rng_next();
+}
 double rand_double(void)
 {
-    unsigned int random_value;
-
-    rand_s(&random_value);
-
-    return (double)random_value / (double)UINT_MAX;
+    /* Strictly between zero and one, including for log(u). */
+    return ((double)rng_next() + 0.5) / 4294967296.0;
 }
-
-/**
- * Se genera un numero entero pseudoaleatorio entre cero y N menos uno.
- *
- * @param N Limite superior no incluido.
- * @return Numero entero pseudoaleatorio.
- */
 int rand_int(int N)
 {
-    double random_value = rand_double();
-
-    if (random_value == 1.0) {
-        random_value = 0.0;
+    if (N <= 0) {
+        fprintf(stderr, "Invalid random integer bound\n");
+        abort();
     }
-
-    return (int)(random_value * N);
+    const uint32_t bound = (uint32_t)N;
+    const uint32_t threshold = (0u - bound) % bound;
+    uint32_t r;
+    do { r = rng_next(); } while (r < threshold);
+    return (int)(r % bound);
 }
 
 ///////     COMPROBACION DEL RETICULO     ///////////////////
@@ -116,7 +121,6 @@ bool check_lattice(void)
                     x
                 );
 
-                Sleep(10000);
 
                 return false;
             }

@@ -13,7 +13,7 @@ void show_lattice(void)
     const int final_t = 3 * Nt / 4;
     const int final_x = Nx;
 
-    system("cls");
+    /* Avoid clearing the terminal in automated or headless runs. */
 
     for (int t = initial_t; t < final_t; ++t) {
         for (int x = initial_x; x < final_x; ++x) {
@@ -99,7 +99,7 @@ void write_results(
 {
     char filename[256];
 
-    _mkdir("Results");
+    MAKE_DIR("Results");
 
     snprintf(
         filename,
@@ -177,7 +177,7 @@ void write_thermal(
 {
     char filename[256];
 
-    _mkdir("Results");
+    MAKE_DIR("Results");
 
     snprintf(
         filename,
