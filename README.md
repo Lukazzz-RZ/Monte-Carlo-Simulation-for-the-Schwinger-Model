@@ -1,5 +1,7 @@
 # Monte Carlo Simulation of the Schwinger Model
 
+[![Build / numerical checks](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/windows-build.yml)
+
 [Versión en español](README_ES.md) · [Thesis / arXiv](https://arxiv.org/abs/2611.05402) · [Source code](src/) · [Build and smoke test](.github/workflows/windows-build.yml)
 
 **C implementation of Monte Carlo algorithms for the (1+1)-dimensional Schwinger model in its dual monomer–dimer–loop formulation.** Developed for a Bachelor's thesis in Physics at the University of Zaragoza (2025–2026), this project explores gauge-field and fermionic observables as functions of the mass, gauge coupling and topological angle.
