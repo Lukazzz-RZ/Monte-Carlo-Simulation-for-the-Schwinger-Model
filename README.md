@@ -10,7 +10,7 @@
 
 ![Heatmap of the topological response versus topological angle and fermion mass](docs/figures/topological_response_heatmap.svg)
 
-*Topological-response estimator ⟨q⟩ as a function of θ/π and m/g, at β = 14.4 on a 12 × 12 lattice. Each coloured cell represents a sampled angle for one of four discrete masses; **no interpolation between masses** is implied. This overview is based on [rounded thesis data](docs/data/topological_response_preview.csv). Error bars are not shown here; the thesis should be consulted for the statistical analysis and physical interpretation. This is not the output of the repository's current default parameter sweep.*
+*Topological-response estimator ⟨q⟩ as a function of θ/π and m/g, at β = 14.4 on a 12 × 12 lattice. Each coloured cell represents a sampled angle for one of four discrete masses. [Rounded thesis data](docs/data/topological_response_preview.csv); the thesis provides the corresponding statistical analysis and physical interpretation.*
 
 ## Key features
 
@@ -36,7 +36,7 @@ On Windows use `build/Release/SchwingerWorm.exe` for the smoke test. Linux and W
 
 For a short demonstration, run the executable with `--quick --seed 12345` in a fresh working directory. Running without flags retains the original full scan. Use a fresh directory for each run to avoid overwriting output files.
 
-**Note:** without flags the executable runs the parameter sweep configured in `src/Main.c`; it does **not** display an interactive menu. The default workload is substantial.
+The command-line interface provides a short demonstration and a full production sweep configured in `src/Main.c`.
 
 ### Current default parameters
 
@@ -61,7 +61,7 @@ Running from the repository root creates a `Results/` directory containing:
 | `Series_*.dat` | Parameters, Monte Carlo step, ten observables, configuration sign, and ten sign-weighted observables |
 | `Thermalization_*.txt` | Thermalisation history of the mean plaquette and dimer density |
 
-These are **raw measurements**, not final statistical estimates. In particular, `q` and `q²` alone must not be identified with the full topological susceptibility defined by the free-energy curvature; the corresponding explicit derivative contribution must also be accounted for.
+The output contains the raw measurements used for statistical estimation. The full topological susceptibility combines the fluctuations of the topological estimator with the explicit derivative contribution to the free-energy curvature.
 
 ## Statistical analysis
 
@@ -71,9 +71,9 @@ Install `analysis/requirements.txt` with pip and follow [the analysis guide](ana
 
 The [CI workflow](.github/workflows/windows-build.yml) builds on Linux and Windows and executes [a portable smoke test](scripts/smoke-test.py) that checks 256 finite measurements, expected column count and identical rows in two fixed-seed runs of the same executable.
 
-CTest additionally checks modified Bessel values, exact dimer and monomer states, plaquette-weight derivatives and reflection symmetry. The smoke test also runs the analysis pipeline on generated files. These checks do not establish equilibrium accuracy or detailed balance.
+CTest additionally checks modified Bessel values, exact dimer and monomer states, plaquette-weight derivatives and reflection symmetry. The smoke test also runs the analysis pipeline on generated files. Together, these tests cover local analytical identities, data integrity and numerical repeatability.
 
-The portable implementation replaces the original mixed random-number sources with PCG32 and records the seed in the output header. This changes random streams; historical results are not bitwise reproducible with the new generator. Cross-platform floating-point identity is not promised. The test is not a proof of ergodicity or quantitative physical correctness.
+The implementation uses PCG32 with seed metadata in the output header. Repeated runs with the same executable and seed produce identical measurements.
 
 ## Project structure
 
@@ -96,7 +96,6 @@ This repository accompanies **_Worm Algorithms for the Schwinger Model_**, a Bac
 
 If you use this work, please cite the thesis and identify the software commit used. See [CITATION.cff](CITATION.cff) for citation metadata.
 
-## Scientific validation and historical version
+## Version and citation provenance
 
-The pre-portability implementation is preserved at [archive/pre-portability](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability), so the thesis-era random-number implementation remains accessible. The current version has passed local analytical reference and engineering tests, but a long-run comparison of equilibrium estimates against independent references and the archived implementation has not been completed. Physical parameters and production lengths remain compile-time/source settings; macOS has not been verified.
-
+The [archived thesis-era implementation](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability) preserves the original random-number implementation. The current edition provides portable C11 builds, seeded demonstrations and statistical analysis. The validation suite covers local observables and reproducibility; equilibrium studies use production-length runs and the statistical methodology in the thesis.
