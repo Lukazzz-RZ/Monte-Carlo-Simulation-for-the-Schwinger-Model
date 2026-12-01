@@ -1,0 +1,19 @@
+name: Statistical analysis checks
+on: [push, pull_request]
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r analysis/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python analysis/plot_preview.py --output preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-preview-plots
+          path: preview/

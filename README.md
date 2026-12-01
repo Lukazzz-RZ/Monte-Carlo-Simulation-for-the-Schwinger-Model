@@ -57,6 +57,12 @@ Running from the repository root creates a `Results/` directory containing:
 
 These are **raw measurements**, not final statistical estimates. In particular, `q` and `q²` alone must not be identified with the full topological susceptibility defined by the free-energy curvature; the corresponding explicit derivative contribution must also be accounted for.
 
+## Statistical analysis
+
+[![Analysis checks](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/analysis.yml/badge.svg)](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/actions/workflows/analysis.yml)
+
+Use the [Python analysis pipeline](analysis/README.md) to estimate sign-reweighted observables with blocked jackknife errors, autocorrelation diagnostics and plots. The historical rounded preview CSV can also be replotted independently. No raw thesis configurations are inferred or fabricated.
+
 ## Validation and reproducibility
 
 The [Windows CI workflow](.github/workflows/windows-build.yml) checks that the project builds with MSVC and that a **shortened simulation** runs on a disposable copy of the source, produces finite measurements and writes files with the expected structure. See [`scripts/smoke-test.ps1`](scripts/smoke-test.ps1).
@@ -86,7 +92,7 @@ If you use this work, please cite the thesis and identify the software commit us
 
 - Portable random-number, directory and timing utilities for Linux/macOS builds.
 - Runtime parameters, fixed seeds and a small demonstration configuration.
-- Automated statistical checks against reference results and a figure-generation pipeline.
+- Independent physical benchmark checks and reproduction of full thesis data with uncertainties.
 
 These are planned improvements, not features of the current source snapshot.
 

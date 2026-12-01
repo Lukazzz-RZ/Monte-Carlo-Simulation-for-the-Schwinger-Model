@@ -57,6 +57,10 @@ Al ejecutarlo desde la raíz se crea `Results/` con los siguientes archivos:
 
 Son **medidas brutas**, no estimaciones estadísticas finales. En particular, los valores `q` y `q²` no constituyen por sí solos la susceptibilidad topológica definida por la curvatura de la energía libre: debe tenerse en cuenta su término de derivada explícita.
 
+## Análisis estadístico
+
+El [módulo de análisis en Python](analysis/README.md) calcula observables reponderados por el signo, errores jackknife por bloques, diagnósticos de autocorrelación y gráficas. También permite volver a representar el CSV histórico redondeado, sin recuperar las incertidumbres omitidas ni ejecutar las simulaciones originales.
+
 ## Validación y reproducibilidad
 
 El [flujo automático de Windows](.github/workflows/windows-build.yml) comprueba la compilación con MSVC y la ejecución de una **simulación acortada** sobre una copia temporal del código. Verifica que se obtienen medidas finitas y archivos con la estructura esperada; véase [`scripts/smoke-test.ps1`](scripts/smoke-test.ps1).
@@ -86,7 +90,7 @@ Si utilizas este trabajo, cita la memoria e identifica el commit de software uti
 
 - Portabilidad a Linux y macOS.
 - Parámetros configurables en ejecución, semilla fija y ejemplo reducido.
-- Comprobaciones estadísticas automatizadas y scripts de reproducción de figuras.
+- Validación física independiente y reproducción completa de los datos de la memoria con incertidumbres.
 
 Estas mejoras todavía no están implementadas.
 
