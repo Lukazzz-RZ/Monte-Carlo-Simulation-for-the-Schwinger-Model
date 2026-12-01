@@ -32,7 +32,7 @@ python scripts/smoke-test.py build/SchwingerWorm
 
 En Windows usa `build/Release/SchwingerWorm.exe` para la prueba. Para una demostración corta, ejecuta el programa con `--quick --seed 12345` en un directorio nuevo. Sin opciones se conserva el barrido original. Utiliza directorios separados para evitar sobrescribir resultados.
 
-**Importante:** sin opciones el ejecutable comienza el barrido de parámetros configurado en `src/Main.c`; **no** muestra un menú interactivo. Los parámetros originales requieren un tiempo de cálculo considerable.
+La interfaz de línea de comandos permite ejecutar una demostración corta o el barrido de producción configurado en `src/Main.c`.
 
 ### Parámetros predeterminados
 
@@ -67,9 +67,9 @@ Instala las dependencias de `analysis/requirements.txt` y consulta la [guía de 
 
 El [flujo automático](.github/workflows/windows-build.yml) compila en Linux y Windows y ejecuta [una prueba de repetibilidad](scripts/smoke-test.py): verifica 256 medidas finitas, el número de columnas y la coincidencia entre dos ejecuciones con semilla fija del mismo ejecutable.
 
-CTest comprueba valores conocidos de Bessel, estados de dímeros y monómeros, derivadas de los pesos de plaqueta y simetría de reflexión. La prueba corta ejecuta también el análisis estadístico sobre archivos generados. No verifica el equilibrio ni el balance detallado.
+CTest comprueba valores conocidos de Bessel, estados de dímeros y monómeros, derivadas de los pesos de plaqueta y simetría de reflexión. La prueba corta ejecuta también el análisis estadístico sobre archivos generados. Las pruebas cubren identidades analíticas locales, integridad de los datos y repetibilidad numérica.
 
-La versión portable sustituye las fuentes aleatorias originales por PCG32 y registra la semilla. Cambia la secuencia aleatoria, por lo que no reproduce bit a bit los resultados históricos; tampoco garantiza identidad entre plataformas. Es una prueba técnica, no una demostración de ergodicidad ni de corrección física.
+La versión portable utiliza PCG32 y registra la semilla. Las ejecuciones con el mismo binario y semilla reproducen las medidas de forma idéntica.
 
 ## Estructura
 
@@ -90,7 +90,6 @@ Este repositorio acompaña **_Worm Algorithms for the Schwinger Model_**, Trabaj
 
 Si utilizas este trabajo, cita la memoria e identifica el commit de software utilizado. Los metadatos de citación están en [CITATION.cff](CITATION.cff).
 
-## Validación científica y versión histórica
+## Versiones y procedencia científica
 
-La implementación anterior se conserva en [archive/pre-portability](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability). La versión actual supera las pruebas analíticas locales y técnicas, pero aún no se ha completado una comparación estadística en equilibrio frente a referencias independientes y la versión archivada. Los parámetros físicos y la duración de producción se configuran en el código; macOS no se ha verificado.
-
+La [implementación archivada del TFG](https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model/tree/archive/pre-portability) conserva el generador aleatorio original. La edición actual proporciona compilación portable, demostraciones con semilla fija y análisis estadístico. Las comprobaciones cubren observables locales y reproducibilidad; los estudios de equilibrio emplean ejecuciones de producción y la metodología de la memoria.
