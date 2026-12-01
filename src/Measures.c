@@ -37,7 +37,7 @@ double measure_rho_d(void)
     if (X_PHYS <= 0) {
         fprintf(
             stderr,
-            "Error: volumen espacial invalido en measure_rho_d\n"
+            "Error: invalid spatial volume in measure_rho_d\n"
         );
         return 0.0;
     }
@@ -87,7 +87,7 @@ double local_q_exact(int p)
     const double bessel_plus = besselmod_safe(order + 1, argument);
 
     if (bessel == 0.0) {
-        fprintf(stderr, "Error: Bessel nulo en local_q_exact\n");
+        fprintf(stderr, "Error: zero Bessel value in local_q_exact\n");
         return 0.0;
     }
 
@@ -116,7 +116,7 @@ double measure_q(void)
     double q_sum = 0.0;
 
     if (VOLUME <= 0) {
-        fprintf(stderr, "Error: volumen invalido en measure_q\n");
+        fprintf(stderr, "Error: invalid volume in measure_q\n");
         return 0.0;
     }
 
@@ -159,7 +159,7 @@ double local_U_p_exact(int p)
     const double bessel_plus = besselmod_safe(order + 1, argument);
 
     if (bessel == 0.0) {
-        fprintf(stderr, "Error: Bessel nulo en local_U_p_exact\n");
+        fprintf(stderr, "Error: zero Bessel value in local_U_p_exact\n");
         return 0.0;
     }
 
@@ -187,7 +187,7 @@ double measure_U_p(void)
     double plaquette_sum = 0.0;
 
     if (VOLUME <= 0) {
-        fprintf(stderr, "Error: volumen invalido en measure_U_p\n");
+        fprintf(stderr, "Error: invalid volume in measure_U_p\n");
         return 0.0;
     }
 
@@ -226,7 +226,7 @@ double measure_monomer_density(void)
     if (VOLUME <= 0) {
         fprintf(
             stderr,
-            "Error: volumen invalido en measure_monomer_density\n"
+            "Error: invalid volume in measure_monomer_density\n"
         );
         return 0.0;
     }
@@ -273,7 +273,7 @@ void measure_all(double *obs)
     if (m == 0.0) {
         fprintf(
             stderr,
-            "Error: masa nula al calcular condensado quiral\n"
+            "Error: zero mass when computing the chiral condensate\n"
         );
     } else {
         chiral = rho_m / m;

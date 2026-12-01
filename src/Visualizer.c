@@ -64,7 +64,7 @@ void show_lattice(void)
  */
 void show_probs(void)
 {
-    printf("Pesos de Bessel:\n");
+    printf("Bessel weights:\n");
 
     for (int order = 0; order < NORDERS; ++order) {
         if (bessel_used[order]) {
@@ -111,7 +111,7 @@ void write_results(
 
     if (file == NULL) {
         printf(
-            "Error: no se pudo abrir el archivo %s\n",
+            "Error: could not open file %s\n",
             filename
         );
         return;
@@ -119,7 +119,7 @@ void write_results(
 
     if (overwrite) {
         fprintf(file, "# ========================================\n");
-        fprintf(file, "# Archivo de medidas Monte Carlo\n");
+        fprintf(file, "# Monte Carlo measurement file\n");
         fprintf(file, "# ========================================\n");
         fprintf(file, "# beta       = %.12e\n", beta);
         fprintf(file, "# m          = %.12e\n", m);
@@ -131,7 +131,7 @@ void write_results(
         fprintf(file, "# V          = %d\n", Nt * (Nx - CONTORNO_X));
         fprintf(file, "# n_obs      = %d\n", n_obs);
         fprintf(file, "#\n");
-        fprintf(file, "# Columnas:\n");
+        fprintf(file, "# Columns:\n");
         fprintf(file, "# 0  rho_d\n");
         fprintf(file, "# 1  rho_d^2\n");
         fprintf(file, "# 2  q\n");
@@ -219,16 +219,16 @@ void plot_thermal(const char *spec)
         return;
     }
 
-    fprintf(gnuplot, "set title 'Termalizado'\n");
-    fprintf(gnuplot, "set xlabel 'Paso Monte Carlo'\n");
-    fprintf(gnuplot, "set ylabel 'Valor'\n");
+    fprintf(gnuplot, "set title 'Thermalization'\n");
+    fprintf(gnuplot, "set xlabel 'Monte Carlo step'\n");
+    fprintf(gnuplot, "set ylabel 'Value'\n");
     fprintf(gnuplot, "set grid\n");
     fprintf(gnuplot, "set key left top\n");
 
     fprintf(
         gnuplot,
         "plot '%s' using 1:2 with lines lw 2 title 'U_p', "
-        "'%s' using 1:3 with lines lw 2 title 'densidad de dimeros'\n",
+        "'%s' using 1:3 with lines lw 2 title 'dimer density'\n",
         filename,
         filename
     );

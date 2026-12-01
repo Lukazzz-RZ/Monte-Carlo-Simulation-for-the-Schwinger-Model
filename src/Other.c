@@ -114,7 +114,7 @@ bool check_lattice(void)
                 show_lattice();
 
                 printf(
-                    "Fallo de saturado en t: %d, x: %d\n",
+                    "Saturation constraint failed at t: %d, x: %d\n",
                     t,
                     x
                 );

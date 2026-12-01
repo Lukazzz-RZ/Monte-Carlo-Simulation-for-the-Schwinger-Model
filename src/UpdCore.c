@@ -106,7 +106,7 @@ void monte_carlo_step(void)
  */
 void thermalizate(int n_steps, const char *spec)
 {
-    printf("Termalizando...\n");
+    printf("Thermalizing...\n");
 
     for (int step = 0; step < n_steps; ++step) {
         monte_carlo_step();
@@ -124,6 +124,6 @@ void thermalizate(int n_steps, const char *spec)
         }
     }
 
-    printf("Termalizacion terminada.\n\n");
+    printf("Thermalization completed.\n\n");
 }
 

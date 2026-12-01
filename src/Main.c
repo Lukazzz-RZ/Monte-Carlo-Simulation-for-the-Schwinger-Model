@@ -138,19 +138,19 @@ static bool validate_parameters(void)
     const double lambda_conj = beta / 2.0 + theta / (4.0 * PI);
 
     if (beta <= 0.0) {
-        fprintf(stderr, "Error: beta debe ser positiva.\n");
+        fprintf(stderr, "Error: beta must be positive.\n");
         return false;
     }
 
     if (m < 0.0) {
-        fprintf(stderr, "Error: la masa no puede ser negativa.\n");
+        fprintf(stderr, "Error: mass must be nonnegative.\n");
         return false;
     }
 
     if (lambda <= 0.0 || lambda_conj <= 0.0) {
         fprintf(
             stderr,
-            "Error: los factores lambda deben ser positivos.\n"
+            "Error: lambda factors must be positive.\n"
         );
         return false;
     }
@@ -158,7 +158,7 @@ static bool validate_parameters(void)
     if (Nx % 2 != 0) {
         fprintf(
             stderr,
-            "Error: dimmer_start requiere un numero espacial par.\n"
+            "Error: dimmer_start requires an even spatial size.\n"
         );
         return false;
     }
@@ -192,7 +192,7 @@ static FILE *open_series_file(
     if (file == NULL) {
         fprintf(
             stderr,
-            "Error: no se pudo abrir el archivo %s\n",
+            "Error: could not open file %s\n",
             filename
         );
     }
@@ -213,7 +213,7 @@ static void write_series_header(
     double theta_over_pi
 )
 {
-    fprintf(file, "# Simulacion Monte Carlo del modelo de Schwinger\n");
+    fprintf(file, "# Monte Carlo simulation of the Schwinger model\n");
     fprintf(file, "# seed = %" PRIu64 "\n", run_seed);
     fprintf(file, "# Nt = %d\n", Nt);
     fprintf(file, "# Nx = %d\n", Nx);
@@ -297,8 +297,8 @@ static void print_progress(
 )
 {
     printf(
-        "Medida %ld / %ld | U_p = %.9f | rho_d = %.9f | "
-        "q = %.9e | signo medio = %.6f\n",
+        "Measurement %ld / %ld | U_p = %.9f | rho_d = %.9f | "
+        "q = %.9e | mean sign = %.6f\n",
         measurement,
         N_MEASUREMENTS,
         obs[OBS_U_P],
@@ -345,14 +345,14 @@ static bool run_parameter_point(
     if (!check_lattice()) {
         fprintf(
             stderr,
-            "Error: configuracion inicial no valida para %s\n",
+            "Error: invalid initial configuration for %s\n",
             spec
         );
         return false;
     }
 
     printf("\n========================================\n");
-    printf("Serie: %s\n", spec);
+    printf("Series: %s\n", spec);
     printf(
         "beta = %.6f | m = %.9f | m/g = %.6f | theta/pi = %.3f\n",
         beta,
@@ -361,7 +361,7 @@ static bool run_parameter_point(
         theta_over_pi
     );
     printf(
-        "Termalizacion: %ld pasos Monte Carlo\n",
+        "Thermalization: %ld Monte Carlo steps\n",
         N_THERMALIZATION
     );
 
@@ -370,7 +370,7 @@ static bool run_parameter_point(
     if (!check_lattice()) {
         fprintf(
             stderr,
-            "Error: configuracion no valida tras termalizar %s\n",
+            "Error: invalid configuration after thermalizing %s\n",
             spec
         );
         return false;
@@ -437,18 +437,18 @@ static bool run_parameter_point(
     if (!check_lattice()) {
         fprintf(
             stderr,
-            "Error: configuracion final no valida para %s\n",
+            "Error: invalid final configuration for %s\n",
             spec
         );
         return false;
     }
 
-    printf("Archivo generado: %s\n", filename);
+    printf("File generated: %s\n", filename);
     printf(
-        "Signo medio bruto: %.12e\n",
+        "Raw mean sign: %.12e\n",
         sign_sum / (double)N_MEASUREMENTS
     );
-    printf("Serie terminada correctamente.\n");
+    printf("Series completed successfully.\n");
 
     return true;
 }
@@ -500,7 +500,7 @@ int main(int argc, char **argv)
     if (N_MEASUREMENTS % JACKKNIFE_BLOCK_SIZE != 0) {
         fprintf(
             stderr,
-            "Error: el numero de medidas debe ser multiplo de %d.\n",
+            "Error: measurement count must be a multiple of %d.\n",
             JACKKNIFE_BLOCK_SIZE
         );
         return EXIT_FAILURE;
@@ -529,7 +529,7 @@ int main(int argc, char **argv)
         }
     }
 
-    printf("\nTodas las series han terminado correctamente.\n");
+    printf("\nAll series completed successfully.\n");
 
     return EXIT_SUCCESS;
 }

@@ -139,7 +139,7 @@ int explorar_vecinos(int t, int x, bool next_dimmer, int disponibles[4])
     }
 
     if (WORM_DEBUG) {
-        printf("\nVecinos disponibles: %d\n", n_available);
+        printf("\nAvailable neighbors: %d\n", n_available);
     }
 
     return n_available;
@@ -419,7 +419,7 @@ bool run_closed_worm_head_tail(int t0, int x0)
             head_x == tail_x &&
             step > 0) {
             if (WORM_DEBUG) {
-                printf("Steps totales: %d\n", step);
+                printf("Total steps: %d\n", step);
             }
 
             return true;
