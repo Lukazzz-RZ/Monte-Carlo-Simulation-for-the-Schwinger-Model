@@ -1,15 +1,14 @@
 #include "Lattice.h"
 
-///////     ACTUALIZACIONES LOCALES DE PLAQUETA     ///////////////////
+///////     LOCAL PLAQUETTE UPDATES     ///////////////////
 
 /**
- * Se intercambia una configuracion local entre monomeros, dimeros paralelos
- * y un loop elemental.
+ * Exchange a local configuration of monomers, parallel dimers and an elementary loop.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @param links Enlaces del contorno de la plaqueta.
- * @return true si se realiza la actualizacion y false en caso contrario.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @param links Links around the plaquette boundary.
+ * @return true if the update is performed, otherwise false.
  */
 bool paralel_dimmers_1x1(int t0, int x0, int links[4])
 {
@@ -113,13 +112,12 @@ bool paralel_dimmers_1x1(int t0, int x0, int links[4])
 }
 
 /**
- * Se transforma una pareja de enlaces antiparalelos conservando la condicion
- * local de flujo.
+ * Transform a pair of antiparallel links while preserving the local flux constraint.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @param links Enlaces del contorno de la plaqueta.
- * @return true si se realiza la actualizacion y false en caso contrario.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @param links Links around the plaquette boundary.
+ * @return true if the update is performed, otherwise false.
  */
 bool antiparalel_links(int t0, int x0, int links[4])
 {
@@ -190,13 +188,12 @@ bool antiparalel_links(int t0, int x0, int links[4])
 }
 
 /**
- * Se intercambia una configuracion local entre monomeros con enlace, dimero
- * con enlace y una configuracion de tipo C.
+ * Exchange local linked-monomer, linked-dimer and type-C configurations.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @param links Enlaces del contorno de la plaqueta.
- * @return true si se realiza la actualizacion y false en caso contrario.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @param links Links around the plaquette boundary.
+ * @return true if the update is performed, otherwise false.
  */
 bool c_config(int t0, int x0, int links[4])
 {
@@ -380,13 +377,12 @@ bool c_config(int t0, int x0, int links[4])
 }
 
 /**
- * Se desplaza un monomero entre esquinas opuestas de una plaqueta y se
- * reorganizan los enlaces asociados.
+ * Move a monomer between opposite plaquette corners and rearrange associated links.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @param links Enlaces del contorno de la plaqueta.
- * @return true si se realiza la actualizacion y false en caso contrario.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @param links Links around the plaquette boundary.
+ * @return true if the update is performed, otherwise false.
  */
 bool flip_corner(int t0, int x0, int links[4])
 {
@@ -452,13 +448,12 @@ bool flip_corner(int t0, int x0, int links[4])
     return false;
 }
 
-///////     ACTUALIZACION GLOBAL     ///////////////////
+///////     GLOBAL UPDATE     ///////////////////
 
 /**
- * Se propone desplazar simultaneamente todos los numeros de plaqueta en una
- * unidad con orientacion aleatoria.
+ * Propose shifting every plaquette occupation by one unit in a random direction.
  *
- * @return true si se acepta la actualizacion y false en caso contrario.
+ * @return true if the update is accepted, otherwise false.
  */
 bool global_jump(void)
 {
@@ -488,16 +483,14 @@ bool global_jump(void)
     return true;
 }
 
-///////     SELECCION DE PLAQUETA     ///////////////////
+///////     PLAQUETTE SELECTION     ///////////////////
 
 /**
- * Se intenta actualizar una plaqueta seleccionada mediante los movimientos
- * locales disponibles.
+ * Attempt to update a selected plaquette using the available local moves.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @return true si se realiza o bloquea la actualizacion y false si no existe
- * una propuesta admisible.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @return true if the update is performed or blocked, false if no admissible proposal exists.
  */
 bool selected_plaq_update(int t0, int x0)
 {
@@ -527,11 +520,9 @@ bool selected_plaq_update(int t0, int x0)
 }
 
 /**
- * Se selecciona una plaqueta aleatoria y se intenta aplicar una actualizacion
- * local.
+ * Select a random plaquette and attempt a local update.
  *
- * @return true si se realiza o bloquea la actualizacion y false si no existe
- * una propuesta admisible.
+ * @return true if the update is performed or blocked, false if no admissible proposal exists.
  */
 bool plaq_update(void)
 {

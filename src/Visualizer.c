@@ -1,10 +1,9 @@
 #include "Lattice.h"
 
-///////     VISUALIZACION DEL RETICULO     ///////////////////
+///////     LATTICE VISUALIZATION     ///////////////////
 
 /**
- * Se muestra una region del reticulo en consola, incluyendo monomeros,
- * dimeros, loops y numeros de ocupacion de plaqueta.
+ * Display lattice monomers, dimers, loops and plaquette occupation numbers in the terminal.
  */
 void show_lattice(void)
 {
@@ -61,7 +60,7 @@ void show_lattice(void)
 }
 
 /**
- * Se muestran los pesos de Bessel calculados y almacenados.
+ * Display the stored Bessel weights.
  */
 void show_probs(void)
 {
@@ -80,15 +79,15 @@ void show_probs(void)
     printf("\n");
 }
 
-///////     ESCRITURA DE RESULTADOS     ///////////////////
+///////     OUTPUT WRITING     ///////////////////
 
 /**
- * Se escriben los observables de una configuracion en un archivo de texto.
+ * Write configuration observables to a text file.
  *
- * @param overwrite Indica si se sobrescribe el archivo existente.
- * @param obs Vector de observables.
- * @param n_obs Numero de observables almacenados.
- * @param spec Identificador empleado en el nombre del archivo.
+ * @param overwrite Whether to overwrite the existing file.
+ * @param obs Observable array.
+ * @param n_obs Number of stored observables.
+ * @param spec Identifier used in the filename.
  */
 void write_results(
     bool overwrite,
@@ -160,13 +159,12 @@ void write_results(
 }
 
 /**
- * Se guarda la plaqueta media y la densidad de dimeros durante la
- * termalizacion.
+ * Save the mean plaquette and dimer density during thermalization.
  *
- * @param step Indice del paso Monte Carlo.
- * @param U_p Valor medio de la plaqueta.
- * @param rho_d Densidad media de dimeros.
- * @param spec Identificador empleado en el nombre del archivo.
+ * @param step Monte Carlo step index.
+ * @param U_p Mean plaquette.
+ * @param rho_d Mean dimer density.
+ * @param spec Identifier used in the filename.
  */
 void write_thermal(
     int step,
@@ -196,13 +194,12 @@ void write_thermal(
     fclose(file);
 }
 
-///////     REPRESENTACION DE RESULTADOS     ///////////////////
+///////     RESULT PLOTTING     ///////////////////
 
 /**
- * Se representa la evolucion de la plaqueta media y la densidad de dimeros
- * durante la termalizacion.
+ * Plot the mean plaquette and dimer density during thermalization.
  *
- * @param spec Identificador empleado en el nombre del archivo.
+ * @param spec Identifier used in the filename.
  */
 void plot_thermal(const char *spec)
 {
@@ -241,10 +238,9 @@ void plot_thermal(const char *spec)
 }
 
 /**
- * Se representan los datos almacenados en el archivo de observables mediante
- * gnuplot.
+ * Plot stored observables using gnuplot.
  *
- * @param spec Identificador empleado en el nombre del archivo.
+ * @param spec Identifier used in the filename.
  */
 void plot_obs(const char *spec)
 {

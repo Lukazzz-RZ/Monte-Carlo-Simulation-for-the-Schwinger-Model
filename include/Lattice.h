@@ -2,7 +2,7 @@
 
 #define _CRT_SECURE_NO_WARNINGS
 
-///////     LIBRERIAS     ///////////////////
+///////     LIBRARIES     ///////////////////
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -24,19 +24,19 @@
 #define MAKE_DIR(path) mkdir(path, 0777)
 #endif
 
-///////     PARAMETROS DEL RETICULO     ///////////////////
+///////     LATTICE PARAMETERS     ///////////////////
 
 #define Nx 10
 #define Nt 10
 #define CONTORNO_X 0
 #define NORDERS 100
 
-///////     CONSTANTES NUMERICAS     ///////////////////
+///////     NUMERICAL CONSTANTS     ///////////////////
 
 #define PI 3.14159265358979323846264338327950288419716939937510
 #define N_OBS 10
 
-///////     TIPOS DE DATOS     ///////////////////
+///////     DATA TYPES     ///////////////////
 
 typedef struct {
     double value;
@@ -56,7 +56,7 @@ enum {
     OBS_CHIRAL_SQR
 };
 
-///////     PARAMETROS GLOBALES     ///////////////////
+///////     GLOBAL PARAMETERS     ///////////////////
 
 extern double beta;
 extern double m;
@@ -70,7 +70,7 @@ extern int K;
 extern bool WORM_DEBUG;
 extern bool WORMCORE_DEBUG;
 
-///////     VARIABLES DEL RETICULO     ///////////////////
+///////     LATTICE VARIABLES     ///////////////////
 
 extern int link_h[Nt][Nx];
 extern int link_v[Nt][Nx];
@@ -80,7 +80,7 @@ extern int monomer[Nt][Nx];
 extern bool block[Nt][Nx];
 extern bool fixed[Nt][Nx];
 
-///////     VARIABLES DE PRECALCULO     ///////////////////
+///////     PRECOMPUTED VARIABLES     ///////////////////
 
 extern double bessel_used_orders[NORDERS];
 extern bool bessel_used[NORDERS];
@@ -90,10 +90,10 @@ extern int dx_n[Nx];
 extern int dt_p[Nt];
 extern int dt_n[Nt];
 
-///////     INICIALIZACION Y PRECALCULOS     ///////////////////
+///////     INITIALIZATION AND PRECOMPUTATION     ///////////////////
 
 /**
- * Se inicializan los desplazamientos entre sitios vecinos.
+ * Initialize displacements between neighboring sites.
  */
 void init_moves(
     int *dx_plus,
@@ -103,7 +103,7 @@ void init_moves(
 );
 
 /**
- * Se reinicia el reticulo y se actualizan los factores de precalculo.
+ * Reset the lattice and update precomputed factors.
  */
 void clear_lattice(void);
 
@@ -114,7 +114,7 @@ void set_hstrip(int x0, int t0, int freq);
 void dimmer_start(void);
 void monomer_start(void);
 
-///////     NUCLEO DE ACTUALIZACION     ///////////////////
+///////     UPDATE CORE     ///////////////////
 
 double comp_weight(int p);
 bool strong_coup_metropolis(int p_ini, int p_fin);
@@ -122,16 +122,16 @@ bool metropolis(double p_ini, double p_fin);
 void plaquette_sweeep(void);
 
 /**
- * Se realiza un paso Monte Carlo completo.
+ * Perform one complete Monte Carlo step.
  */
 void monte_carlo_step(void);
 
 /**
- * Se termaliza la configuracion mediante pasos Monte Carlo completos.
+ * Thermalize the configuration using complete Monte Carlo steps.
  */
 void thermalizate(int n_steps, const char *spec);
 
-///////     ACTUALIZACIONES DE PLAQUETA     ///////////////////
+///////     PLAQUETTE UPDATES     ///////////////////
 
 bool paralel_dimmers_1x1(int t0, int x0, int links[4]);
 bool antiparalel_links(int t0, int x0, int links[4]);
@@ -141,11 +141,11 @@ bool global_jump(void);
 bool selected_plaq_update(int t0, int x0);
 
 /**
- * Se selecciona una plaqueta aleatoria y se intenta actualizar.
+ * Select a random plaquette and attempt an update.
  */
 bool plaq_update(void);
 
-///////     ACTUALIZACIONES DE GUSANO     ///////////////////
+///////     WORM UPDATES     ///////////////////
 
 double clamp_prob(double p);
 bool start_worm(int *t0, int *x0);
@@ -186,11 +186,11 @@ bool run_open_worm(
 bool run_closed_worm_head_tail(int t0, int x0);
 
 /**
- * Se ejecuta una actualizacion de gusano abierto o cerrado.
+ * Perform an open or closed worm update.
  */
 bool run_worm(void);
 
-///////     MEDIDAS     ///////////////////
+///////     MEASUREMENTS     ///////////////////
 
 double besselmod_safe(int n, double x);
 
@@ -209,17 +209,17 @@ double measure_monomer_density(void);
 double measure_monomer_density_sqr(void);
 
 /**
- * Se calculan los observables principales de la configuracion actual.
+ * Compute the main observables of the current configuration.
  */
 void measure_all(double *obs);
 
-///////     VISUALIZACION Y RESULTADOS     ///////////////////
+///////     VISUALIZATION AND OUTPUT     ///////////////////
 
 void show_lattice(void);
 void show_probs(void);
 
 /**
- * Se escriben los observables de una configuracion en un archivo de texto.
+ * Write configuration observables to a text file.
  */
 void write_results(
     bool overwrite,
@@ -238,7 +238,7 @@ void write_thermal(
 void plot_thermal(const char *spec);
 void plot_obs(const char *spec);
 
-///////     FUNCIONES AUXILIARES     ///////////////////
+///////     HELPER FUNCTIONS     ///////////////////
 
 void seed_rng(uint64_t seed);
 double rand_double(void);
@@ -248,7 +248,7 @@ bool check_site(int t, int x);
 bool check_plaq(int t, int x);
 
 /**
- * Se comprueba la saturacion fermionica y la conservacion local del flujo.
+ * Check fermion saturation and local flux conservation.
  */
 bool check_lattice(void);
 

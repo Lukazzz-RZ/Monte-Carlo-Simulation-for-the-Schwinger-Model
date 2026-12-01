@@ -1,20 +1,20 @@
 #include "Lattice.h"
 
-///////     CONTROL DE DEPURACION     ///////////////////
+///////     DEBUG CONTROL     ///////////////////
 
 bool WORM_DEBUG = false;
 
-///////     CONSTANTES DEL GUSANO     ///////////////////
+///////     WORM CONSTANTS     ///////////////////
 
 enum { WORM_STOP = 91 };
 
-///////     PROBABILIDADES     ///////////////////
+///////     PROBABILITIES     ///////////////////
 
 /**
- * Se restringe una probabilidad al intervalo cerrado entre cero y uno.
+ * Clamp a probability to the closed interval [0, 1].
  *
- * @param p Probabilidad de entrada.
- * @return Probabilidad restringida al intervalo permitido.
+ * @param p Input probability.
+ * @return Probability clamped to the permitted interval.
  */
 double clamp_prob(double p)
 {
@@ -30,11 +30,11 @@ double clamp_prob(double p)
 }
 
 /**
- * Se selecciona aleatoriamente un sitio no bloqueado para iniciar el gusano.
+ * Randomly select an unblocked site to start a worm.
  *
- * @param t0 Coordenada temporal del sitio seleccionado.
- * @param x0 Coordenada espacial del sitio seleccionado.
- * @return true si existe un sitio disponible y false en caso contrario.
+ * @param t0 temporal coordinate of the selected site.
+ * @param x0 spatial coordinate of the selected site.
+ * @return true if an available site exists, otherwise false.
  */
 bool start_worm(int *t0, int *x0)
 {
@@ -75,13 +75,13 @@ bool start_worm(int *t0, int *x0)
 }
 
 /**
- * Se determina si el gusano debe operar en el sector abierto o cerrado.
+ * Determine whether to use the open or closed worm sector.
  *
- * @param t0 Coordenada temporal del sitio inicial.
- * @param x0 Coordenada espacial del sitio inicial.
- * @param p_add Probabilidad de anadir un monomero.
- * @param p_remove Probabilidad de eliminar un monomero.
- * @return true para ejecutar un gusano abierto y false para uno cerrado.
+ * @param t0 temporal coordinate of the initial site.
+ * @param x0 spatial coordinate of the initial site.
+ * @param p_add Probability of adding a monomer.
+ * @param p_remove Probability of removing a monomer.
+ * @return true for an open worm, false for a closed worm.
  */
 bool choose_worm_mode(int t0, int x0, double p_add, double p_remove)
 {
@@ -91,16 +91,16 @@ bool choose_worm_mode(int t0, int x0, double p_add, double p_remove)
     return rand_double() < probability;
 }
 
-///////     EXPLORACION DEL RETICULO     ///////////////////
+///////     LATTICE EXPLORATION     ///////////////////
 
 /**
- * Se identifican las direcciones disponibles desde la posicion actual.
+ * Identify available directions from the current site.
  *
- * @param t Coordenada temporal actual.
- * @param x Coordenada espacial actual.
- * @param next_dimmer Estado requerido para el siguiente enlace.
- * @param disponibles Direcciones disponibles encontradas.
- * @return Numero de direcciones disponibles.
+ * @param t Current temporal coordinate.
+ * @param x Current spatial coordinate.
+ * @param next_dimmer Required state of the next link.
+ * @param disponibles Available directions found.
+ * @return Number of available directions.
  */
 int explorar_vecinos(int t, int x, bool next_dimmer, int disponibles[4])
 {
@@ -146,13 +146,13 @@ int explorar_vecinos(int t, int x, bool next_dimmer, int disponibles[4])
 }
 
 /**
- * Se comprueba si un gusano abierto puede detenerse en el sitio actual.
+ * Check whether an open worm may stop at the current site.
  *
- * @param worm_con_monomero Indica si se ejecuta un gusano abierto.
- * @param next_dimmer Estado requerido para el siguiente enlace.
- * @param t Coordenada temporal actual.
- * @param x Coordenada espacial actual.
- * @return true si el cierre es admisible y false en caso contrario.
+ * @param worm_con_monomero Whether an open worm is running.
+ * @param next_dimmer Required state of the next link.
+ * @param t Current temporal coordinate.
+ * @param x Current spatial coordinate.
+ * @return true if closure is admissible, otherwise false.
  */
 bool can_stop_mono(
     bool worm_con_monomero,
@@ -170,13 +170,13 @@ bool can_stop_mono(
 }
 
 /**
- * Se intenta cerrar un gusano abierto modificando el monomero del sitio.
+ * Attempt to close an open worm by modifying the site's monomer.
  *
- * @param t Coordenada temporal actual.
- * @param x Coordenada espacial actual.
- * @param p_add Probabilidad de anadir un monomero.
- * @param p_remove Probabilidad de eliminar un monomero.
- * @return true si se acepta el cierre y false en caso contrario.
+ * @param t Current temporal coordinate.
+ * @param x Current spatial coordinate.
+ * @param p_add Probability of adding a monomer.
+ * @param p_remove Probability of removing a monomer.
+ * @return true if closure is accepted, otherwise false.
  */
 bool try_to_stop(int t, int x, double p_add, double p_remove)
 {
@@ -195,15 +195,14 @@ bool try_to_stop(int t, int x, double p_add, double p_remove)
     return false;
 }
 
-///////     MOVIMIENTO DEL GUSANO     ///////////////////
+///////     WORM MOVEMENT     ///////////////////
 
 /**
- * Se desplaza un extremo del gusano y se alterna la ocupacion del enlace
- * recorrido.
+ * Move a worm endpoint and toggle the traversed link occupation.
  *
- * @param dir Direccion del desplazamiento.
- * @param t Coordenada temporal del extremo.
- * @param x Coordenada espacial del extremo.
+ * @param dir Movement direction.
+ * @param t temporal coordinate of the endpoint.
+ * @param x spatial coordinate of the endpoint.
  */
 void move_worm(int dir, int *t, int *x)
 {
@@ -227,11 +226,11 @@ void move_worm(int dir, int *t, int *x)
 }
 
 /**
- * Se actualiza el tipo de enlace requerido tras alcanzar un nuevo sitio.
+ * Update the required link type after reaching a new site.
  *
- * @param next_dimmer Estado requerido para el siguiente enlace.
- * @param t Coordenada temporal actual.
- * @param x Coordenada espacial actual.
+ * @param next_dimmer Required state of the next link.
+ * @param t Current temporal coordinate.
+ * @param x Current spatial coordinate.
  */
 void upd_current_path(bool *next_dimmer, int t, int x)
 {
@@ -243,12 +242,12 @@ void upd_current_path(bool *next_dimmer, int t, int x)
 }
 
 /**
- * Se selecciona una direccion disponible o la opcion de detener el gusano.
+ * Select an available direction or the option to stop the worm.
  *
- * @param n_dir Numero de direcciones disponibles.
- * @param disps Direcciones disponibles.
- * @param can_stop Indica si puede seleccionarse la opcion de parada.
- * @return Direccion seleccionada, WORM_STOP o -1 si no hay movimientos.
+ * @param n_dir Number of available directions.
+ * @param disps Available directions.
+ * @param can_stop Whether stopping may be selected.
+ * @return Selected direction, WORM_STOP, or -1 if no moves remain.
  */
 int worm_decision(int n_dir, int disps[4], bool can_stop)
 {
@@ -268,11 +267,11 @@ int worm_decision(int n_dir, int disps[4], bool can_stop)
 }
 
 /**
- * Se selecciona el extremo del gusano cerrado que debe desplazarse.
+ * Select which closed-worm endpoint to move.
  *
- * @param n_head Movimientos disponibles para la cabeza.
- * @param n_tail Movimientos disponibles para la cola.
- * @return Cero para la cabeza, uno para la cola o -1 si no pueden moverse.
+ * @param n_head Available head moves.
+ * @param n_tail Available tail moves.
+ * @return Zero for the head, one for the tail, or -1 if neither can move.
  */
 int choose_end_to_move(int n_head, int n_tail)
 {
@@ -291,17 +290,16 @@ int choose_end_to_move(int n_head, int n_tail)
     return -1;
 }
 
-///////     GUSANO ABIERTO     ///////////////////
+///////     OPEN WORM     ///////////////////
 
 /**
- * Se ejecuta un gusano abierto que conecta dos modificaciones de monomeros
- * mediante una trayectoria alternada de enlaces.
+ * Run an open worm connecting two monomer changes along an alternating link path.
  *
- * @param t0 Coordenada temporal inicial.
- * @param x0 Coordenada espacial inicial.
- * @param p_add Probabilidad de anadir un monomero.
- * @param p_remove Probabilidad de eliminar un monomero.
- * @return true si el gusano se cierra y false si queda bloqueado.
+ * @param t0 Initial temporal coordinate.
+ * @param x0 Initial spatial coordinate.
+ * @param p_add Probability of adding a monomer.
+ * @param p_remove Probability of removing a monomer.
+ * @return true if the worm closes, false if blocked.
  */
 bool run_open_worm(int t0, int x0, double p_add, double p_remove)
 {
@@ -340,15 +338,14 @@ bool run_open_worm(int t0, int x0, double p_add, double p_remove)
     }
 }
 
-///////     GUSANO CERRADO     ///////////////////
+///////     CLOSED WORM     ///////////////////
 
 /**
- * Se ejecuta un gusano cerrado desplazando de forma alternada la cabeza y la
- * cola hasta que ambos extremos vuelven a coincidir.
+ * Run a closed worm by moving the head and tail until they coincide again.
  *
- * @param t0 Coordenada temporal inicial.
- * @param x0 Coordenada espacial inicial.
- * @return true si el gusano se cierra y false si ambos extremos se bloquean.
+ * @param t0 Initial temporal coordinate.
+ * @param x0 Initial spatial coordinate.
+ * @return true if the worm closes, false if both endpoints are blocked.
  */
 bool run_closed_worm_head_tail(int t0, int x0)
 {
@@ -430,14 +427,12 @@ bool run_closed_worm_head_tail(int t0, int x0)
     }
 }
 
-///////     EJECUCION DEL GUSANO     ///////////////////
+///////     WORM EXECUTION     ///////////////////
 
 /**
- * Se selecciona el sitio inicial y se ejecuta un gusano abierto o cerrado
- * segun la ocupacion local y la masa fermionica.
+ * Choose a starting site and run an open or closed worm according to local occupation and fermion mass.
  *
- * @return true si la actualizacion termina correctamente y false en caso
- * contrario.
+ * @return true if the update completes successfully, otherwise false.
  */
 bool run_worm(void)
 {

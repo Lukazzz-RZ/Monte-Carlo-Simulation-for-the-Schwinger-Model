@@ -1,16 +1,16 @@
 #include "Lattice.h"
 
-///////     CONTROL DE DEPURACION     ///////////////////
+///////     DEBUG CONTROL     ///////////////////
 
 bool WORMCORE_DEBUG = false;
 
-///////     PESOS Y METROPOLIS     ///////////////////
+///////     WEIGHTS AND METROPOLIS     ///////////////////
 
 /**
- * Se calcula el peso asociado a un numero de ocupacion de plaqueta.
+ * Compute the weight for a plaquette occupation number.
  *
- * @param p Numero de ocupacion de plaqueta.
- * @return Peso de la plaqueta.
+ * @param p Plaquette occupation number.
+ * @return Plaquette weight.
  */
 double comp_weight(int p)
 {
@@ -26,12 +26,11 @@ double comp_weight(int p)
 }
 
 /**
- * Se aplica el criterio de Metropolis al cambio entre dos ocupaciones de
- * plaqueta.
+ * Apply the Metropolis criterion to a change in plaquette occupation.
  *
- * @param p_ini Ocupacion inicial.
- * @param p_fin Ocupacion propuesta.
- * @return true si se acepta la propuesta y false en caso contrario.
+ * @param p_ini Initial occupation.
+ * @param p_fin Proposed occupation.
+ * @return true if the proposal is accepted, otherwise false.
  */
 bool strong_coup_metropolis(int p_ini, int p_fin)
 {
@@ -44,11 +43,11 @@ bool strong_coup_metropolis(int p_ini, int p_fin)
 }
 
 /**
- * Se aplica el criterio de Metropolis a dos pesos positivos.
+ * Apply the Metropolis criterion to two positive weights.
  *
- * @param p_ini Peso inicial.
- * @param p_fin Peso propuesto.
- * @return true si se acepta la propuesta y false en caso contrario.
+ * @param p_ini Initial weight.
+ * @param p_fin Proposed weight.
+ * @return true if the proposal is accepted, otherwise false.
  */
 bool metropolis(double p_ini, double p_fin)
 {
@@ -63,10 +62,10 @@ bool metropolis(double p_ini, double p_fin)
     return rand_double() < (p_fin / p_ini);
 }
 
-///////     BARRIDO DE PLAQUETAS     ///////////////////
+///////     PLAQUETTE SWEEP     ///////////////////
 
 /**
- * Se realiza un barrido secuencial completo de actualizaciones de plaqueta.
+ * Perform a complete sequential plaquette-update sweep.
  */
 void plaquette_sweeep(void)
 {
@@ -77,12 +76,10 @@ void plaquette_sweeep(void)
     }
 }
 
-///////     PASO MONTE CARLO     ///////////////////
+///////     MONTE CARLO STEP     ///////////////////
 
 /**
- * Se realiza un paso Monte Carlo formado por un barrido de plaquetas,
- * maximo entre uno y V dividido entre diez intentos de gusano, y un segundo
- * barrido de plaquetas.
+ * Perform a Monte Carlo step: one plaquette sweep, max(1, V/10) worm attempts, and a second plaquette sweep.
  */
 void monte_carlo_step(void)
 {
@@ -99,14 +96,13 @@ void monte_carlo_step(void)
     plaquette_sweeep();
 }
 
-///////     TERMALIZACION     ///////////////////
+///////     THERMALIZATION     ///////////////////
 
 /**
- * Se termaliza la configuracion mediante pasos Monte Carlo completos y se
- * registra la plaqueta media y la densidad de dimeros cada diez pasos.
+ * Thermalize using complete Monte Carlo steps and record the mean plaquette and dimer density every ten steps.
  *
- * @param n_steps Numero de pasos Monte Carlo de termalizacion.
- * @param spec Identificador empleado para guardar los datos.
+ * @param n_steps Number of thermalization Monte Carlo steps.
+ * @param spec Identifier used to save data.
  */
 void thermalizate(int n_steps, const char *spec)
 {

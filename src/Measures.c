@@ -4,31 +4,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-///////     DIMENSIONES FISICAS     ///////////////////
+///////     PHYSICAL DIMENSIONS     ///////////////////
 
 #define X_PHYS (Nx - CONTORNO_X)
 #define VOLUME (Nt * X_PHYS)
 
-///////     FUNCIONES AUXILIARES     ///////////////////
+///////     HELPER FUNCTIONS     ///////////////////
 
 /**
- * Se calcula la funcion de Bessel modificada usando un orden no negativo.
+ * Evaluate the modified Bessel function using a nonnegative order.
  *
- * @param n Orden entero de la funcion.
- * @param x Argumento real de la funcion.
- * @return Valor aproximado de I_n(x).
+ * @param n Integer function order.
+ * @param x Real function argument.
+ * @return Approximate value of I_n(x).
  */
 double besselmod_safe(int n, double x)
 {
     return besselmod(abs(n), x);
 }
 
-///////     DENSIDAD DE DIMEROS     ///////////////////
+///////     DIMER DENSITY     ///////////////////
 
 /**
- * Se calcula la densidad media de dimeros horizontales y verticales.
+ * Compute the mean density of horizontal and vertical dimers.
  *
- * @return Densidad media de dimeros.
+ * @return Mean dimer density.
  */
 double measure_rho_d(void)
 {
@@ -58,9 +58,9 @@ double measure_rho_d(void)
 }
 
 /**
- * Se calcula el cuadrado de la densidad media de dimeros.
+ * Compute the square of the mean dimer density.
  *
- * @return Cuadrado de la densidad media de dimeros.
+ * @return Square of the mean dimer density.
  */
 double measure_rho_d_sqr(void)
 {
@@ -69,13 +69,13 @@ double measure_rho_d_sqr(void)
     return rho_d * rho_d;
 }
 
-///////     DENSIDAD TOPOLOGICA     ///////////////////
+///////     TOPOLOGICAL DENSITY     ///////////////////
 
 /**
- * Se calcula la contribucion local exacta a la densidad topologica.
+ * Compute the exact local contribution to topological density.
  *
- * @param p Numero de ocupacion de plaqueta.
- * @return Contribucion local a la densidad topologica.
+ * @param p Plaquette occupation number.
+ * @return Local contribution to topological density.
  */
 double local_q_exact(int p)
 {
@@ -107,9 +107,9 @@ double local_q_exact(int p)
 }
 
 /**
- * Se calcula la densidad topologica media del reticulo.
+ * Compute the mean lattice topological density.
  *
- * @return Densidad topologica media.
+ * @return Mean topological density.
  */
 double measure_q(void)
 {
@@ -130,9 +130,9 @@ double measure_q(void)
 }
 
 /**
- * Se calcula el cuadrado de la densidad topologica media.
+ * Compute the square of the mean topological density.
  *
- * @return Cuadrado de la densidad topologica media.
+ * @return Square of the mean topological density.
  */
 double measure_q_sqr(void)
 {
@@ -141,13 +141,13 @@ double measure_q_sqr(void)
     return q * q;
 }
 
-///////     PLAQUETA MEDIA     ///////////////////
+///////     MEAN PLAQUETTE     ///////////////////
 
 /**
- * Se calcula la contribucion local exacta a la plaqueta media.
+ * Compute the exact local contribution to the mean plaquette.
  *
- * @param p Numero de ocupacion de plaqueta.
- * @return Contribucion local a la plaqueta media.
+ * @param p Plaquette occupation number.
+ * @return Local contribution to the mean plaquette.
  */
 double local_U_p_exact(int p)
 {
@@ -178,9 +178,9 @@ double local_U_p_exact(int p)
 }
 
 /**
- * Se calcula el valor medio de la plaqueta en el reticulo.
+ * Compute the mean plaquette over the lattice.
  *
- * @return Valor medio de la plaqueta.
+ * @return Mean plaquette.
  */
 double measure_U_p(void)
 {
@@ -201,9 +201,9 @@ double measure_U_p(void)
 }
 
 /**
- * Se calcula el cuadrado del valor medio de la plaqueta.
+ * Compute the square of the mean plaquette.
  *
- * @return Cuadrado del valor medio de la plaqueta.
+ * @return Square of the mean plaquette.
  */
 double measure_U_p_sqr(void)
 {
@@ -212,12 +212,12 @@ double measure_U_p_sqr(void)
     return plaquette_mean * plaquette_mean;
 }
 
-///////     DENSIDAD DE MONOMEROS     ///////////////////
+///////     MONOMER DENSITY     ///////////////////
 
 /**
- * Se calcula la densidad media de monomeros.
+ * Compute the mean monomer density.
  *
- * @return Densidad media de monomeros.
+ * @return Mean monomer density.
  */
 double measure_monomer_density(void)
 {
@@ -243,9 +243,9 @@ double measure_monomer_density(void)
 }
 
 /**
- * Se calcula el cuadrado de la densidad media de monomeros.
+ * Compute the square of the mean monomer density.
  *
- * @return Cuadrado de la densidad media de monomeros.
+ * @return Square of the mean monomer density.
  */
 double measure_monomer_density_sqr(void)
 {
@@ -254,13 +254,12 @@ double measure_monomer_density_sqr(void)
     return rho_m * rho_m;
 }
 
-///////     MEDIDA DE OBSERVABLES     ///////////////////
+///////     OBSERVABLE MEASUREMENTS     ///////////////////
 
 /**
- * Se calculan los observables principales y sus cuadrados para la
- * configuracion actual.
+ * Compute the principal observables and their squares for the current configuration.
  *
- * @param obs Vector de salida indexado mediante las constantes OBS.
+ * @param obs Output array indexed by OBS constants.
  */
 void measure_all(double *obs)
 {

@@ -9,14 +9,14 @@
 #include <sys/types.h>
 #endif
 
-///////     PARAMETROS GLOBALES     ///////////////////
+///////     GLOBAL PARAMETERS     ///////////////////
 
 double beta = 10.0;
 double m = 0.0;
 double theta = 0.0;
 double sign = 1.0;
 
-///////     PARAMETROS DE SIMULACION     ///////////////////
+///////     SIMULATION PARAMETERS     ///////////////////
 
 static long N_THERMALIZATION = 100000L;
 static long N_MEASUREMENTS = 50176L;
@@ -54,17 +54,17 @@ static const char *OBSERVABLE_NAMES[N_OBS] = {
     "chiral_sqr"
 };
 
-///////     FUNCIONES AUXILIARES     ///////////////////
+///////     HELPER FUNCTIONS     ///////////////////
 
 /**
- * Se obtiene el numero de elementos de un vector estatico.
+ * Return the number of elements in a static array.
  */
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 
 /**
- * Se crea el directorio de resultados si no existe.
+ * Create the results directory if necessary.
  *
- * @return true si el directorio esta disponible y false en caso contrario.
+ * @return true if the directory is available, otherwise false.
  */
 static bool create_results_directory(void)
 {
@@ -83,9 +83,9 @@ static bool create_results_directory(void)
 }
 
 /**
- * Se sustituyen caracteres no deseados en una etiqueta de archivo.
+ * Replace unwanted characters in a file label.
  *
- * @param text Cadena que se modifica.
+ * @param text String to modify.
  */
 static void sanitize_label(char *text)
 {
@@ -99,12 +99,12 @@ static void sanitize_label(char *text)
 }
 
 /**
- * Se construye una etiqueta unica a partir de los parametros de simulacion.
+ * Build a unique label from simulation parameters.
  *
- * @param spec Cadena de salida.
- * @param spec_size Tamano disponible en la cadena.
- * @param mass_over_g Masa fermionica en unidades del acoplo.
- * @param theta_over_pi Angulo topologico en unidades de pi.
+ * @param spec Output string.
+ * @param spec_size Output buffer size.
+ * @param mass_over_g Fermion mass in units of the coupling.
+ * @param theta_over_pi Topological angle in units of pi.
  */
 static void build_spec(
     char *spec,
@@ -128,9 +128,9 @@ static void build_spec(
 }
 
 /**
- * Se comprueba que los parametros permiten calcular los pesos duales.
+ * Check that the parameters admit the dual weights.
  *
- * @return true si los parametros son validos y false en caso contrario.
+ * @return true if the parameters are valid, otherwise false.
  */
 static bool validate_parameters(void)
 {
@@ -167,12 +167,12 @@ static bool validate_parameters(void)
 }
 
 /**
- * Se abre el archivo de produccion asociado a una serie.
+ * Open the production file for a series.
  *
- * @param spec Identificador de la serie.
- * @param filename Nombre completo del archivo generado.
- * @param filename_size Tamano disponible para el nombre.
- * @return Puntero al archivo o NULL si no puede abrirse.
+ * @param spec Series identifier.
+ * @param filename Full output filename.
+ * @param filename_size Filename buffer size.
+ * @return File pointer, or NULL on failure.
  */
 static FILE *open_series_file(
     const char *spec,
@@ -201,11 +201,11 @@ static FILE *open_series_file(
 }
 
 /**
- * Se escribe la cabecera del archivo de produccion.
+ * Write the production file header.
  *
- * @param file Archivo de salida.
- * @param mass_over_g Masa fermionica en unidades del acoplo.
- * @param theta_over_pi Angulo topologico en unidades de pi.
+ * @param file Output file.
+ * @param mass_over_g Fermion mass in units of the coupling.
+ * @param theta_over_pi Topological angle in units of pi.
  */
 static void write_series_header(
     FILE *file,
@@ -256,11 +256,11 @@ static void write_series_header(
 }
 
 /**
- * Se escribe una medida y los productos necesarios para la reponderacion.
+ * Write one measurement and the products required for reweighting.
  *
- * @param file Archivo de salida.
- * @param mc_step Paso Monte Carlo de produccion.
- * @param obs Vector de observables.
+ * @param file Output file.
+ * @param mc_step Production Monte Carlo step.
+ * @param obs Observable array.
  */
 static void write_measurement(
     FILE *file,
@@ -284,11 +284,11 @@ static void write_measurement(
 }
 
 /**
- * Se muestra el estado de una serie durante la fase de produccion.
+ * Report the progress of a production series.
  *
- * @param measurement Numero de medida realizada.
- * @param obs Vector de observables.
- * @param mean_sign Signo medio acumulado.
+ * @param measurement Measurement number.
+ * @param obs Observable array.
+ * @param mean_sign Running mean sign.
  */
 static void print_progress(
     long measurement,
@@ -308,14 +308,14 @@ static void print_progress(
     );
 }
 
-///////     SIMULACION DE UN PUNTO     ///////////////////
+///////     SINGLE PARAMETER POINT     ///////////////////
 
 /**
- * Se termaliza y se mide un punto del plano de parametros.
+ * Thermalize and measure a single parameter point.
  *
- * @param mass_over_g Masa fermionica en unidades del acoplo.
- * @param theta_over_pi Angulo topologico en unidades de pi.
- * @return true si la simulacion termina correctamente y false si falla.
+ * @param mass_over_g Fermion mass in units of the coupling.
+ * @param theta_over_pi Topological angle in units of pi.
+ * @return true on simulation success, false on failure.
  */
 static bool run_parameter_point(
     double mass_over_g,
@@ -453,12 +453,12 @@ static bool run_parameter_point(
     return true;
 }
 
-///////     PROGRAMA PRINCIPAL     ///////////////////
+///////     MAIN PROGRAM     ///////////////////
 
 /**
- * Se ejecuta el barrido definido sobre masa y angulo topologico.
+ * Run the mass and topological-angle scan.
  *
- * @return EXIT_SUCCESS si todas las series terminan correctamente.
+ * @return EXIT_SUCCESS if all series complete successfully.
  */
 int main(int argc, char **argv)
 {

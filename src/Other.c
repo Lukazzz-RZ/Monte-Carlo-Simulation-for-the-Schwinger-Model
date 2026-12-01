@@ -1,6 +1,6 @@
 #include "Lattice.h"
 
-///////     GENERACION ALEATORIA     ///////////////////
+///////     RANDOM NUMBER GENERATION     ///////////////////
 
 /* PCG-XSH-RR 32 with a fixed odd stream increment. All arithmetic is
  * explicitly unsigned. The seed can be supplied from the command line.
@@ -39,14 +39,14 @@ int rand_int(int N)
     return (int)(r % bound);
 }
 
-///////     COMPROBACION DEL RETICULO     ///////////////////
+///////     LATTICE VALIDATION     ///////////////////
 
 /**
- * Se comprueba la condicion de saturacion fermionica en un sitio.
+ * Check the fermion saturation constraint at a site.
  *
- * @param t Coordenada temporal del sitio.
- * @param x Coordenada espacial del sitio.
- * @return true si el sitio cumple la condicion y false en caso contrario.
+ * @param t temporal coordinate of the site.
+ * @param x spatial coordinate of the site.
+ * @return true if the site satisfies the constraint, otherwise false.
  */
 bool check_site(int t, int x)
 {
@@ -75,12 +75,11 @@ bool check_site(int t, int x)
 }
 
 /**
- * Se comprueba la compatibilidad local entre los numeros de plaqueta y los
- * enlaces orientados.
+ * Check local compatibility between plaquette occupations and oriented links.
  *
- * @param t Coordenada temporal de la plaqueta.
- * @param x Coordenada espacial de la plaqueta.
- * @return true si se cumple la condicion de flujo y false en caso contrario.
+ * @param t temporal coordinate of the plaquette.
+ * @param x spatial coordinate of the plaquette.
+ * @return true if the flux constraint holds, otherwise false.
  */
 bool check_plaq(int t, int x)
 {
@@ -103,10 +102,9 @@ bool check_plaq(int t, int x)
 }
 
 /**
- * Se comprueban las condiciones locales de saturacion y flujo en todo el
- * reticulo.
+ * Check local saturation and flux constraints across the lattice.
  *
- * @return true si la configuracion es valida y false en caso contrario.
+ * @return true if the configuration is valid, otherwise false.
  */
 bool check_lattice(void)
 {
@@ -130,19 +128,18 @@ bool check_lattice(void)
     return true;
 }
 
-///////     RELACION ENTRE LOOPS     ///////////////////
+///////     LOOP CONNECTIVITY     ///////////////////
 
 /**
- * Se comprueba si dos enlaces pertenecen al mismo loop orientado.
+ * Check whether two links belong to the same oriented loop.
  *
- * @param t1 Coordenada temporal del primer enlace.
- * @param x1 Coordenada espacial del primer enlace.
- * @param h1 Indica si el primer enlace es horizontal.
- * @param t2 Coordenada temporal del segundo enlace.
- * @param x2 Coordenada espacial del segundo enlace.
- * @param h2 Indica si el segundo enlace es horizontal.
- * @return true si ambos enlaces pertenecen al mismo loop y false en caso
- * contrario.
+ * @param t1 temporal coordinate of the first link.
+ * @param x1 spatial coordinate of the first link.
+ * @param h1 Whether the first link is horizontal.
+ * @param t2 temporal coordinate of the second link.
+ * @param x2 spatial coordinate of the second link.
+ * @param h2 Whether the second link is horizontal.
+ * @return true if both links belong to the same loop, otherwise false.
  */
 bool same_loop(
     int t1,
@@ -202,15 +199,14 @@ bool same_loop(
 }
 
 /**
- * Se comprueba si dos plaquetas estan relacionadas por un mismo loop o por
- * una linea de enlaces orientados que atraviesa el reticulo.
+ * Check whether two plaquettes are connected by the same loop or an oriented line crossing the lattice.
  *
- * @param t1 Coordenada temporal de la primera plaqueta.
- * @param x1 Coordenada espacial de la primera plaqueta.
- * @param t2 Coordenada temporal de la segunda plaqueta.
- * @param x2 Coordenada espacial de la segunda plaqueta.
- * @param h Indica si la comprobacion se realiza en direccion horizontal.
- * @return true si las plaquetas estan relacionadas y false en caso contrario.
+ * @param t1 temporal coordinate of the first plaquette.
+ * @param x1 spatial coordinate of the first plaquette.
+ * @param t2 temporal coordinate of the second plaquette.
+ * @param x2 spatial coordinate of the second plaquette.
+ * @param h Whether to check the horizontal direction.
+ * @return true if the plaquettes are connected, otherwise false.
  */
 bool plaq_related(
     int t1,

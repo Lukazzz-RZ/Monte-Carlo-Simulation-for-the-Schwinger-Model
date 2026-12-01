@@ -1,6 +1,6 @@
 #include "Lattice.h"
 
-///////     VARIABLES DEL RETICULO     ///////////////////
+///////     LATTICE VARIABLES     ///////////////////
 
 int link_h[Nt][Nx];
 int link_v[Nt][Nx];
@@ -9,7 +9,7 @@ int monomer[Nt][Nx];
 bool fixed[Nt][Nx];
 bool block[Nt][Nx];
 
-///////     VARIABLES DE PRECALCULO     ///////////////////
+///////     PRECOMPUTED VARIABLES     ///////////////////
 
 double bessel_used_orders[NORDERS];
 bool bessel_used[NORDERS];
@@ -20,20 +20,20 @@ int dx_n[Nx];
 int dt_p[Nt];
 int dt_n[Nt];
 
-///////     PARAMETROS NUMERICOS     ///////////////////
+///////     NUMERICAL PARAMETERS     ///////////////////
 
 enum { BESSEL_MAX_TERMS = 200 };
 static const double BESSEL_TOLERANCE = 1e-64;
 
-///////     PRECALCULOS     ///////////////////
+///////     PRECOMPUTATION     ///////////////////
 
 /**
- * Se inicializan los desplazamientos hacia los sitios vecinos del reticulo.
+ * Initialize displacements to neighboring lattice sites.
  *
- * @param dx_plus Desplazamientos espaciales en sentido positivo.
- * @param dx_minus Desplazamientos espaciales en sentido negativo.
- * @param dt_plus Desplazamientos temporales en sentido positivo.
- * @param dt_minus Desplazamientos temporales en sentido negativo.
+ * @param dx_plus Positive spatial displacements.
+ * @param dx_minus Negative spatial displacements.
+ * @param dt_plus Positive temporal displacements.
+ * @param dt_minus Negative temporal displacements.
  */
 void init_moves(int *dx_plus, int *dx_minus, int *dt_plus, int *dt_minus)
 {
@@ -55,12 +55,11 @@ void init_moves(int *dx_plus, int *dx_minus, int *dt_plus, int *dt_minus)
 }
 
 /**
- * Se calcula la funcion de Bessel modificada de primera especie mediante su
- * expansion en serie de potencias.
+ * Evaluate the modified Bessel function of the first kind by its power series.
  *
- * @param n Orden entero de la funcion.
- * @param x Argumento real de la funcion.
- * @return Aproximacion de I_n(x).
+ * @param n Integer function order.
+ * @param x Real function argument.
+ * @return Approximation of I_n(x).
  */
 double besselmod(int n, double x)
 {
@@ -81,11 +80,10 @@ double besselmod(int n, double x)
     return sum;
 }
 
-///////     CONSTRUCCION DE CONFIGS     ///////////////////
+///////     CONFIGURATION INITIALIZATION     ///////////////////
 
 /**
- * Se reinician las variables del reticulo y las tablas de precalculo, y se
- * actualizan los factores dependientes de beta y theta.
+ * Reset lattice variables and precomputed tables; update beta- and theta-dependent factors.
  */
 void clear_lattice(void)
 {
@@ -110,12 +108,11 @@ void clear_lattice(void)
 }
 
 /**
- * Se inserta un loop elemental orientado sobre una plaqueta y se actualizan
- * los sitios ocupados por la configuracion.
+ * Insert an oriented elementary loop on a plaquette and update occupied sites.
  *
- * @param t0 Coordenada temporal de la plaqueta.
- * @param x0 Coordenada espacial de la plaqueta.
- * @param dir Orientacion del loop, con valor 1 o -1.
+ * @param t0 temporal coordinate of the plaquette.
+ * @param x0 spatial coordinate of the plaquette.
+ * @param dir Loop orientation, +1 or -1.
  */
 void set_loop_1x1(int t0, int x0, int dir)
 {
@@ -140,11 +137,11 @@ void set_loop_1x1(int t0, int x0, int dir)
 }
 
 /**
- * Se distribuyen dimeros verticales a lo largo de una fila espacial.
+ * Place vertical dimers along a spatial row.
  *
- * @param x0 Coordenada espacial inicial.
- * @param t0 Coordenada temporal de la fila.
- * @param freq Separacion espacial entre dimeros.
+ * @param x0 Initial spatial coordinate.
+ * @param t0 temporal coordinate of the row.
+ * @param freq Spatial spacing between dimers.
  */
 void set_vstrip_spatial(int x0, int t0, int freq)
 {
@@ -155,11 +152,11 @@ void set_vstrip_spatial(int x0, int t0, int freq)
 }
 
 /**
- * Se distribuyen dimeros horizontales a lo largo de una fila espacial.
+ * Place horizontal dimers along a spatial row.
  *
- * @param x0 Coordenada espacial inicial.
- * @param t0 Coordenada temporal de la fila.
- * @param freq Separacion espacial entre dimeros.
+ * @param x0 Initial spatial coordinate.
+ * @param t0 temporal coordinate of the row.
+ * @param freq Spatial spacing between dimers.
  */
 void set_hstrip(int x0, int t0, int freq)
 {
@@ -170,7 +167,7 @@ void set_hstrip(int x0, int t0, int freq)
 }
 
 /**
- * Se construye una configuracion inicial formada por dimeros horizontales.
+ * Initialize a configuration of horizontal dimers.
  */
 void dimmer_start(void)
 {
@@ -182,7 +179,7 @@ void dimmer_start(void)
 }
 
 /**
- * Se construye una configuracion inicial con un monomero en cada sitio.
+ * Initialize one monomer per site.
  */
 void monomer_start(void)
 {
