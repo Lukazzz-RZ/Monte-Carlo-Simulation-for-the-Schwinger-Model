@@ -39,7 +39,7 @@ try {
     )
     [IO.File]::WriteAllText($mainPath, $source, (New-Object Text.UTF8Encoding($false)))
 
-    & cmake -S $root -B (Join-Path $root "build") -G "Visual Studio 17 2022" -A x64
+    & cmake -S $root -B (Join-Path $root "build") -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=OFF
     if ($LASTEXITCODE -ne 0) { throw "Smoke CMake configuration failed" }
 
     & cmake --build (Join-Path $root "build") --config Release
