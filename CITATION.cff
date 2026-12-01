@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying thesis and identify the software commit used."
+title: "Monte Carlo Simulation of the Schwinger Model"
+type: software
+authors:
+  - family-names: "Ramírez Zalduendo"
+    given-names: "Lucas"
+repository-code: "https://github.com/Lukazzz-RZ/Monte-Carlo-Simulation-for-the-Schwinger-Model"
+preferred-citation:
+  type: thesis
+  title: "Worm Algorithms for the Schwinger Model"
+  authors:
+    - family-names: "Ramírez Zalduendo"
+      given-names: "Lucas"
+  year: 2026
+  institution:
+    name: "University of Zaragoza"
+  thesis-type: "Bachelor's thesis"
+  doi: "10.48550/arXiv.2611.05402"
+  url: "https://arxiv.org/abs/2611.05402"
